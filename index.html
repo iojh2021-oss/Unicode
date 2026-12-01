@@ -17,6 +17,7 @@
 <section id="unicode" class="panel active" role="tabpanel"><div class="grid">
 <article class="card"><h2>کاوشگر کاراکتر و متن</h2><div class="field"><label for="unicodeInput">متن، کلمه، عدد یا ایموجی را وارد کنید</label><textarea id="unicodeInput" dir="auto" placeholder="مثلاً: سلام 🌍 123"></textarea></div><div class="row"><button class="btn primary" id="analyzeBtn">تحلیل متن</button><button class="btn" id="sampleBtn">نمونه</button><button class="btn" id="clearUnicode">پاک کردن</button></div><p class="status" id="unicodeStatus" aria-live="polite"></p></article>
 <article class="card"><h3>نمای کلی</h3><div class="grid"><div class="metric"><small>تعداد خوشه‌های نوشتاری</small><strong id="graphemeCount">۰</strong></div><div class="metric"><small>تعداد Code point</small><strong id="pointCount">۰</strong></div><div class="metric"><small>بایت‌های UTF-8</small><strong id="utf8Count">۰</strong></div><div class="metric"><small>واحدهای UTF-16</small><strong id="utf16Count">۰</strong></div></div></article>
+<article class="card"><h3>خروجی کامل کلمه یا جمله</h3><p class="muted">متن را یک‌بار در کادر بالا بنویسید؛ کدپوینت‌ها و بایت‌های کل متن در این سه بخش جداگانه دیده می‌شوند.</p><div class="grid"><div class="metric"><small>۱. کدپوینت‌ها — HEX (U+)</small><strong id="wholeCodeHex" class="mono">—</strong></div><div class="metric"><small>۲. کدپوینت‌ها — Decimal</small><strong id="wholeCodeDecimal" class="mono">—</strong></div><div class="metric"><small>۳. بایت‌های کل متن — UTF-8 HEX</small><strong id="wholeBytesHex" class="mono">—</strong></div><div class="metric"><small>نمای باینری کل بایت‌ها</small><strong id="wholeBytesBinary" class="mono">—</strong></div></div></article>
 <article class="card"><h3>جزئیات هر Code point</h3><div class="tablewrap"><table><thead><tr><th>نمایش</th><th>کدپوینت</th><th>Decimal</th><th>UTF-8 (HEX)</th><th>UTF-16</th></tr></thead><tbody id="pointRows"><tr><td colspan="5" class="muted">متنی وارد کنید تا جزئیات نمایش داده شود.</td></tr></tbody></table></div></article>
 </div></section>
 <section id="bytes" class="panel" role="tabpanel"><div class="grid">
@@ -45,6 +46,10 @@ function graphemes(s){if(typeof Intl.Segmenter==="function")return [...new Intl.
 function analyze(s){
  const cps=Array.from(s,ch=>ch.codePointAt(0)), bytes=new TextEncoder().encode(s), units=utf16Units(s);
  $("graphemeCount").textContent=fmt(graphemes(s));$("pointCount").textContent=fmt(cps.length);$("utf8Count").textContent=fmt(bytes.length);$("utf16Count").textContent=fmt(units.length);
+ $("wholeCodeHex").textContent=cps.length?cps.map(cpLabel).join("  "):"—";
+ $("wholeCodeDecimal").textContent=cps.length?cps.join("  "):"—";
+ $("wholeBytesHex").textContent=bytes.length?bytesHex(bytes):"—";
+ $("wholeBytesBinary").textContent=bytes.length?Array.from(bytes,b=>b.toString(2).padStart(8,"0")).join("  "):"—";
  $("pointRows").innerHTML="";
  if(!cps.length){$("pointRows").innerHTML='<tr><td colspan="5">متنی وارد نشده است.</td></tr>';return}
  for(const ch of Array.from(s)){const cp=ch.codePointAt(0), b=new TextEncoder().encode(ch), u=utf16Units(ch);const tr=document.createElement("tr");
