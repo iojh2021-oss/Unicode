@@ -15,11 +15,11 @@
 .led{fill:#2a3a33;stroke:#0c1a14;transition:fill .15s}.led.hi{fill:#5cff9a}.led.lo{fill:#3d6bff}.led.as{fill:#ffb020}.ic{fill:#15181d;stroke:#707884}.dimm{fill:#0e5a39;stroke:#c9a24b}.gold{fill:#d9b45a}.cl{transition:fill .35s}.wlh{fill:#ffb02066}.sch{fill:none;stroke:#4de3ff;stroke-width:1.6}.sab{fill:#2a2f38;transition:fill .2s}.sab.on{fill:#ffb020}
 .wf{fill:none;stroke:#5cff9a;stroke-width:1.6}.tmcol{fill:#ffffff14;stroke:#ffcf5a;stroke-dasharray:3 3}.capb{fill:#101418;stroke:#8aa}.capf{fill:#ffcf5a;transition:y .6s,height .6s}
 @media (prefers-reduced-motion:reduce){.flow{animation:none}}
-.hit td{background:#e2d2b9;font-weight:700}</style></head>
+.hit td{background:#e2d2b9;font-weight:700}.pf{color:#b0562a}.pl{color:#1f6aa5}.rev{animation:revin .45s both}@keyframes revin{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){.rev{animation:none}}</style></head>
 <body><main class="shell">
 <header class="hero"><div class="eyebrow">راهنمای تعاملی کدگذاری متن</div><h1>آزمایشگاه کُد</h1><p>Unicode · ASCII · UTF-8 · UTF-16 · بایت و بیت</p><div class="row" style="margin-top:12px"><span class="chip">بدون ارسال اطلاعات</span><span class="chip">قابل استفاده آفلاین</span><span class="chip">بدون کتابخانه خارجی</span></div></header>
 <nav class="tabs" role="tablist" aria-label="بخش‌های آزمایشگاه">
-<button class="tab" role="tab" aria-selected="true" data-tab="unicode">Unicode</button><button class="tab" role="tab" aria-selected="false" data-tab="bytes">تبدیل به بایت</button><button class="tab" role="tab" aria-selected="false" data-tab="ascii">جدول ASCII</button><button class="tab" role="tab" aria-selected="false" data-tab="decode">رمزگشایی بایت</button><button class="tab" role="tab" aria-selected="false" data-tab="hardware">شبیه‌ساز سخت‌افزار</button><button class="tab" role="tab" aria-selected="false" data-tab="about">استانداردها</button>
+<button class="tab" role="tab" aria-selected="true" data-tab="unicode">Unicode</button><button class="tab" role="tab" aria-selected="false" data-tab="bytes">تبدیل به بایت</button><button class="tab" role="tab" aria-selected="false" data-tab="bits">بازگردانی ۰ و ۱</button><button class="tab" role="tab" aria-selected="false" data-tab="ascii">جدول ASCII</button><button class="tab" role="tab" aria-selected="false" data-tab="decode">رمزگشایی بایت</button><button class="tab" role="tab" aria-selected="false" data-tab="hardware">شبیه‌ساز سخت‌افزار</button><button class="tab" role="tab" aria-selected="false" data-tab="about">استانداردها</button>
 </nav>
 <section id="unicode" class="panel active" role="tabpanel"><div class="grid">
 <article class="card"><h2>کاوشگر کاراکتر و متن</h2><div class="field"><label for="unicodeInput">متن، کلمه، عدد یا ایموجی را وارد کنید</label><textarea id="unicodeInput" dir="auto" placeholder="مثلاً: سلام 🌍 123"></textarea></div><div class="row"><button class="btn primary" id="analyzeBtn">تحلیل متن</button><button class="btn" id="sampleBtn">نمونه</button><button class="btn" id="clearUnicode">پاک کردن</button></div><p class="status" id="unicodeStatus" aria-live="polite"></p></article>
@@ -34,6 +34,11 @@
 <article class="card"><h3>جزئیات هگزادسیمال و دودویی</h3><div class="tablewrap"><table><thead><tr><th>شماره</th><th>بایت HEX</th><th>Binary (۸ بیت)</th><th>Decimal</th></tr></thead><tbody id="byteRows"></tbody></table></div></article>
 </div></section>
 <section id="ascii" class="panel" role="tabpanel"><div class="grid"><article class="card"><h2>جدول استاندارد ASCII</h2><p class="muted">ASCII اصلی یک کدگذاری ۷ بیتی با ۱۲۸ مقدار از ۰ تا ۱۲۷ است. مقادیر ۰ تا ۳۱ و ۱۲۷ کنترلی‌اند و لزوماً نماد قابل چاپ ندارند.</p><div id="asciiText" class="notice" style="margin:10px 0" aria-live="polite"></div><div class="row"><div class="field" style="flex:1"><label for="asciiSearch">جست‌وجو در جدول</label><input id="asciiSearch" placeholder="حرف، نام یا عدد"></div><div class="field"><label for="asciiMode">نمایش</label><select id="asciiMode"><option value="all">همه ۰ تا ۱۲۷</option><option value="print">قابل چاپ ۳۲ تا ۱۲۶</option><option value="control">کنترلی</option><option value="typed">فقط حروف متن من</option></select></div></div><div class="tablewrap"><table><thead><tr><th>نماد</th><th>Decimal</th><th>Hex</th><th>Binary</th><th>نام/توضیح</th></tr></thead><tbody id="asciiRows"></tbody></table></div></article></div></section>
+<section id="bits" class="panel" role="tabpanel"><div class="grid">
+<article class="card"><h2>بازگردانی ۰ و ۱ به متن</h2><p class="muted">رشته‌ای از ۰ و ۱ را بدهید؛ مسیر برعکس (بیت ← بایت ← کدپوینت ← نویسه) قدم‌به‌قدم نشان داده می‌شود. نتیجه می‌تواند حرف، کلمه، عدد یا ایموجی باشد.</p><div class="field"><label for="binInput">بیت‌ها (فاصله و خط جدید نادیده گرفته می‌شود)</label><textarea id="binInput" class="mono" dir="ltr" placeholder="01001000 01101001"></textarea></div><div class="row"><label for="binEnc">کدگذاری</label><select id="binEnc"><option value="utf8">UTF-8</option><option value="utf16">UTF-16 (Big Endian)</option><option value="utf32">UTF-32 (Big Endian)</option></select><button class="btn primary" id="binGo">بازگردانی</button><button class="btn" id="binS1">نمونه: Hi</button><button class="btn" id="binS2">نمونه: سلام</button><button class="btn" id="binS3">نمونه: 😀</button></div><p class="status" id="binStatus" aria-live="polite"></p></article>
+<article class="card"><h3>نتیجه</h3><div id="binOut" class="bigchar" dir="auto">—</div></article>
+<article class="card"><h3>مراحل بازگردانی</h3><p class="muted">رنگ تیره = بیت‌های الگو (پیشوند)، رنگ آبی = بیت‌های داده که کنار هم گذاشته می‌شوند تا کدپوینت ساخته شود.</p><div id="binSteps"></div></article>
+</div></section>
 <section id="decode" class="panel" role="tabpanel"><div class="grid"><article class="card"><h2>رمزگشایی بایت‌ها</h2><p class="muted">بایت‌ها را با فاصله یا جداکننده وارد کنید؛ نمونه UTF-8: <span class="mono">D8 B3 D9 84 D8 A7 D9 85</span></p><div class="field"><label for="hexInput">دنباله بایت HEX</label><textarea id="hexInput" class="mono" dir="ltr" placeholder="48 65 6C 6C 6F"></textarea></div><div class="row"><button class="btn primary" id="decodeBtn">رمزگشایی UTF-8</button><button class="btn" id="decodeSample">نمونه فارسی</button></div><p class="status" id="decodeStatus" aria-live="polite"></p><div class="notice">رمزگشایی سخت‌گیرانه انجام می‌شود؛ دنباله UTF-8 نامعتبر به‌جای تبدیل خاموش، با خطا گزارش می‌شود.</div><h3>خروجی</h3><div id="decodeOutput" class="bigchar" dir="auto">—</div></article></div></section>
 <section id="hardware" class="panel" role="tabpanel"><div class="grid">
 <article class="card"><h2>شبیه‌ساز سخت‌افزار: از ALU تا سلول DRAM</h2><p class="muted">هر بایت UTF-8 همان‌طور که در سخت‌افزار ساخته و ذخیره می‌شود نمایش داده می‌شود: ALU با شیفت و ماسک بایت را می‌سازد، ثبات‌ها آن را نگه می‌دارند، گذرگاه‌های آدرس/داده/کنترل سیگنال می‌برند و در ماژول DRAM هر بیت در خازن یک تراشه جداگانه ذخیره می‌شود. این یک مدل آموزشی ۸ بیتی است؛ در رایانه واقعی گذرگاه ۶۴ بیتی، burst، bank و cache هم وجود دارد.</p><div class="row"><button class="btn primary" id="hwStart">شروع پردازش</button><button class="btn" id="hwStep">گام بعدی</button><button class="btn" id="hwPause">توقف</button><button class="btn" id="hwReset">بازنشانی</button><label for="hwSpeed">سرعت</label><select id="hwSpeed"><option value="1500">خیلی آرام</option><option value="900">آرام</option><option value="500" selected>معمولی</option><option value="220">سریع</option></select></div><p class="status" id="hwStatus" aria-live="polite">برای شروع، متن را در بخش Unicode وارد کنید.</p></article>
@@ -150,7 +155,7 @@ function syncAscii(s){const cps=Array.from(s,c=>c.codePointAt(0)),box=$("asciiTe
 function syncDecode(s){const b=new TextEncoder().encode(s);if(!b.length){$("hexInput").value="";$("decodeOutput").textContent="—";$("decodeStatus").textContent="";return}$("hexInput").value=bytesHex(b);decode()}
 function syncAbout(s){const cps=Array.from(s),ascii=cps.every(c=>c.codePointAt(0)<128);
  $("aboutLive").textContent=cps.length?fmt(cps.length)+" کدپوینت · UTF-8: "+fmt(new TextEncoder().encode(s).length)+" بایت · UTF-16: "+fmt(s.length*2)+" بایت · UTF-32: "+fmt(cps.length*4)+" بایت · "+(ascii?"فقط ASCII (در UTF-8 بایت‌ها با ASCII یکسان‌اند)":"شامل نویسه‌های غیر ASCII"):"متنی نوشته نشده است."}
-function onUnicodeInput(){const s=$("unicodeInput").value;analyze(s);$("byteInput").value=s;renderBytes();syncAscii(s);syncDecode(s);syncAbout(s);updateLiveHardware(s);hwStop();hwPrepare()}
+function onUnicodeInput(){const s=$("unicodeInput").value;analyze(s);$("byteInput").value=s;renderBytes();syncAscii(s);syncDecode(s);syncBinary(s);syncAbout(s);updateLiveHardware(s);hwStop();hwPrepare()}
 
 const CHX=[],CHY=[];
 function hwBuildBoard(){
@@ -253,6 +258,45 @@ function hwPaint(){
   const sm=document.createElement("small");sm.textContent="نشانی "+H2(i,4);const st=document.createElement("strong");st.textContent=w?H2(op.b)+" · "+B8(op.b):"—";c.append(sm,st);d.append(c)})}
 
 $("hwStart").addEventListener("click",hwStart);$("hwStep").addEventListener("click",()=>{hwStop();hwNext()});$("hwPause").addEventListener("click",()=>{hwStop();$("hwStatus").textContent="پردازش متوقف شد؛ از همین گام ادامه دهید."});$("hwReset").addEventListener("click",()=>{hwStop();hwPrepare();$("hwStatus").textContent="شبیه‌ساز بازنشانی شد."});$("hwSpeed").addEventListener("change",()=>{if(hwTimer!==null){hwStop();hwTimer=setInterval(hwNext,Number($("hwSpeed").value))}});
+
+/* ===== بازگردانی ۰ و ۱ به متن ===== */
+const bitsOf=s=>Array.from(new TextEncoder().encode(s),b=>b.toString(2).padStart(8,"0")).join(" ");
+function binParse(raw){const t=raw.replace(/[\s_,]/g,"");if(/[^01]/.test(t))throw Error("فقط ارقام ۰ و ۱ مجاز است (فاصله و خط جدید نادیده گرفته می‌شود).");if(t.length%8){const r=t.length%8;throw Error("تعداد بیت‌ها ("+fmt(t.length)+") باید مضرب ۸ باشد؛ "+fmt(r)+" بیت اضافه است یا "+fmt(8-r)+" بیت کم دارد.")}return t}
+function binDecode(t,enc){
+ const res=[],bad=(cp,i)=>{if(cp>0x10FFFF||(cp>=0xD800&&cp<=0xDFFF))throw Error("مقدار "+cpLabel(cp)+" (واحد "+fmt(i)+") اسکالر معتبر Unicode نیست.")};
+ if(enc==="utf8"){const by=t.match(/.{8}/g);let i=0;
+  while(i<by.length){const b=by[i],n=b[0]==="0"?1:b.startsWith("110")?2:b.startsWith("1110")?3:b.startsWith("11110")?4:0;
+   if(!n)throw Error("بایت "+fmt(i+1)+" ("+b+") نمی‌تواند شروع نویسه باشد: "+(b.startsWith("10")?"الگوی 10xxxxxx فقط برای بایت دنبال‌کننده است.":"در UTF-8 الگوی ۵ بیت یک معتبر نیست."));
+   if(i+n>by.length)throw Error("نویسه‌ای که از بایت "+fmt(i+1)+" شروع می‌شود "+fmt(n)+" بایت لازم دارد اما داده کافی نیست.");
+   const g=by.slice(i,i+n);for(let k=1;k<n;k++)if(!g[k].startsWith("10"))throw Error("بایت "+fmt(i+k+1)+" ("+g[k]+") باید با 10 شروع شود (بایت دنبال‌کننده).");
+   const p0=n===1?1:n+1,pre=g.map((_,k)=>k?2:p0),pl=g.map((x,k)=>x.slice(pre[k])),pb=pl.join(""),cp=parseInt(pb,2);
+   if(cp<[0,0x80,0x800,0x10000][n-1])throw Error("نویسه‌ی "+cpLabel(cp)+" با "+fmt(n)+" بایت کدگذاری شده اما کوتاه‌تر هم ممکن بود (overlong) و نامعتبر است.");
+   bad(cp,i+1);res.push({units:g,pre,payloads:pl,pbits:pb,cp});i+=n}}
+ else if(enc==="utf16"){if(t.length%16)throw Error("برای UTF-16 تعداد بیت‌ها باید مضرب ۱۶ باشد.");const u=t.match(/.{16}/g);let i=0;
+  while(i<u.length){const v=parseInt(u[i],2);
+   if(v>=0xD800&&v<=0xDBFF){if(i+1>=u.length||(parseInt(u[i+1],2)&0xFC00)!==0xDC00)throw Error("واحد "+fmt(i+1)+" جانشین بالاست و باید جانشین پایین بعد از آن بیاید.");
+    const pl=[u[i].slice(6),u[i+1].slice(6)],pb=pl.join("");res.push({units:[u[i],u[i+1]],pre:[6,6],payloads:pl,pbits:pb,add:1,cp:0x10000+parseInt(pb,2)});i+=2}
+   else if(v>=0xDC00&&v<=0xDFFF)throw Error("واحد "+fmt(i+1)+" جانشین پایین تنهاست و نامعتبر است.");
+   else{res.push({units:[u[i]],pre:[0],payloads:[u[i]],pbits:u[i],cp:v});i++}}}
+ else{if(t.length%32)throw Error("برای UTF-32 تعداد بیت‌ها باید مضرب ۳۲ باشد.");
+  t.match(/.{32}/g).forEach((u,i)=>{const cp=parseInt(u,2);bad(cp,i+1);res.push({units:[u],pre:[0],payloads:[u],pbits:u,cp})})}
+ return res}
+function binRun(){
+ const out=$("binOut"),box=$("binSteps"),raw=$("binInput").value;box.innerHTML="";
+ if(!raw.trim()){out.textContent="—";$("binStatus").textContent="";return}
+ try{const t=binParse(raw),res=binDecode(t,$("binEnc").value);
+  out.textContent=res.map(r=>String.fromCodePoint(r.cp)).join("");
+  $("binStatus").textContent="بازگردانی موفق: "+fmt(t.length)+" بیت ← "+fmt(t.length/8)+" بایت ← "+fmt(res.length)+" کدپوینت."+(res.length>60?" (مراحل فقط برای ۶۰ نویسه‌ی اول نمایش داده می‌شود.)":"");
+  res.slice(0,60).forEach((r,idx)=>{const d=document.createElement("div");d.className="notice rev";d.style.cssText="margin:8px 0;animation-delay:"+Math.min(idx*.2,3)+"s";
+   const h=document.createElement("b");h.textContent="نویسه "+fmt(idx+1)+": "+(r.cp<32||r.cp===127?"(کنترلی)":String.fromCodePoint(r.cp))+"   "+cpLabel(r.cp);d.appendChild(h);
+   const bx=document.createElement("div");bx.className="bits";bx.style.margin="6px 0";
+   r.units.forEach((u,k)=>{const s=document.createElement("span");s.className="byte";const a=document.createElement("span");a.className="pf";a.textContent=u.slice(0,r.pre[k]);const c=document.createElement("span");c.className="pl";c.textContent=u.slice(r.pre[k]);s.append(a,c);bx.appendChild(s)});d.appendChild(bx);
+   const pat=document.createElement("div");pat.className="muted mono";pat.textContent="الگو: "+r.units.map((u,k)=>u.slice(0,r.pre[k])+"x".repeat(u.length-r.pre[k])).join(" ");d.appendChild(pat);
+   const e=document.createElement("div");e.className="muted mono";e.textContent="بیت‌های داده: "+r.payloads.join(" + ")+" → "+(r.pbits.length>21?r.pbits.replace(/^0+(?=.)/,""):r.pbits)+(r.add?"  (+ 0x10000)":"")+" = "+cpLabel(r.cp)+" = "+r.cp;d.appendChild(e);box.appendChild(d)})}
+ catch(e){out.textContent="—";$("binStatus").textContent=e.message}}
+function syncBinary(s){$("binEnc").value="utf8";$("binInput").value=s?bitsOf(s):"";binRun()}
+$("binInput").addEventListener("input",binRun);$("binEnc").addEventListener("change",binRun);$("binGo").addEventListener("click",binRun);
+[["binS1","Hi"],["binS2","سلام"],["binS3","😀"]].forEach(([id,t])=>$(id).addEventListener("click",()=>{$("binEnc").value="utf8";$("binInput").value=bitsOf(t);binRun()}));
 
 hwBuildAll();analyze("");renderBytes();renderAscii();updateLiveHardware("");syncAscii("");syncAbout("");hwPrepare();
 </script></body></html>
