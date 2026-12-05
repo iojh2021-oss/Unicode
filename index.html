@@ -15,11 +15,11 @@
 .led{fill:#2a3a33;stroke:#0c1a14;transition:fill .15s}.led.hi{fill:#5cff9a}.led.lo{fill:#3d6bff}.led.as{fill:#ffb020}.ic{fill:#15181d;stroke:#707884}.dimm{fill:#0e5a39;stroke:#c9a24b}.gold{fill:#d9b45a}.cl{transition:fill .35s}.wlh{fill:#ffb02066}.sch{fill:none;stroke:#4de3ff;stroke-width:1.6}.sab{fill:#2a2f38;transition:fill .2s}.sab.on{fill:#ffb020}
 .wf{fill:none;stroke:#5cff9a;stroke-width:1.6}.tmcol{fill:#ffffff14;stroke:#ffcf5a;stroke-dasharray:3 3}.capb{fill:#101418;stroke:#8aa}.capf{fill:#ffcf5a;transition:y .6s,height .6s}
 @media (prefers-reduced-motion:reduce){.flow{animation:none}}
-.hit td{background:#e2d2b9;font-weight:700}.pf{color:#b0562a}.pl{color:#1f6aa5}.rev{animation:revin .45s both}@keyframes revin{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){.rev{animation:none}}</style></head>
+.hit td{background:#e2d2b9;font-weight:700}.pf{color:#b0562a}.pl{color:#1f6aa5}.rev{animation:revin .45s both}@keyframes revin{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){.rev{animation:none}}.prcv{width:100%;height:auto;display:block;border-radius:14px;background:#2b2823}.prg{display:grid;gap:10px}.lampr{direction:ltr;margin:4px 0}.lamp{display:inline-block;width:11px;height:11px;border-radius:50%;background:#cbbfa9;border:1px solid #8a7a60;margin:0 2px;vertical-align:middle}.lamp.on{background:#ff9a2e;box-shadow:0 0 6px #ff9a2e}.lamp.g.on{background:#3ddc84;box-shadow:0 0 6px #3ddc84}.prparts li{margin:6px 0}#prTemp{width:100%}.prpaper{display:block;width:100%;max-width:440px;aspect-ratio:480/486;height:auto;margin:auto;background:#fff;border:1px solid #cfc6b0;box-shadow:0 6px 18px rgba(0,0,0,.25)}.prsteps{margin:0 0 10px;padding-inline-start:20px}.prsteps li{margin:3px 0;color:var(--muted,#8a7a60)}.prsteps li.dn{color:#4a7a4a}.prsteps li.act{font-weight:700;color:#8a5a14;background:#ffe9a8;border-radius:6px;padding:0 6px}#prBuf{width:100%}</style></head>
 <body><main class="shell">
 <header class="hero"><div class="eyebrow">راهنمای تعاملی کدگذاری متن</div><h1>آزمایشگاه کُد</h1><p>Unicode · ASCII · UTF-8 · UTF-16 · بایت و بیت</p><div class="row" style="margin-top:12px"><span class="chip">بدون ارسال اطلاعات</span><span class="chip">قابل استفاده آفلاین</span><span class="chip">بدون کتابخانه خارجی</span></div></header>
 <nav class="tabs" role="tablist" aria-label="بخش‌های آزمایشگاه">
-<button class="tab" role="tab" aria-selected="true" data-tab="unicode">Unicode</button><button class="tab" role="tab" aria-selected="false" data-tab="bytes">تبدیل به بایت</button><button class="tab" role="tab" aria-selected="false" data-tab="bits">بازگردانی ۰ و ۱</button><button class="tab" role="tab" aria-selected="false" data-tab="ascii">جدول ASCII</button><button class="tab" role="tab" aria-selected="false" data-tab="decode">رمزگشایی بایت</button><button class="tab" role="tab" aria-selected="false" data-tab="hardware">شبیه‌ساز سخت‌افزار</button><button class="tab" role="tab" aria-selected="false" data-tab="about">استانداردها</button>
+<button class="tab" role="tab" aria-selected="true" data-tab="unicode">Unicode</button><button class="tab" role="tab" aria-selected="false" data-tab="bytes">تبدیل به بایت</button><button class="tab" role="tab" aria-selected="false" data-tab="bits">بازگردانی ۰ و ۱</button><button class="tab" role="tab" aria-selected="false" data-tab="printer">پرینتر سوزنی</button><button class="tab" role="tab" aria-selected="false" data-tab="ascii">جدول ASCII</button><button class="tab" role="tab" aria-selected="false" data-tab="decode">رمزگشایی بایت</button><button class="tab" role="tab" aria-selected="false" data-tab="hardware">شبیه‌ساز سخت‌افزار</button><button class="tab" role="tab" aria-selected="false" data-tab="about">استانداردها</button>
 </nav>
 <section id="unicode" class="panel active" role="tabpanel"><div class="grid">
 <article class="card"><h2>کاوشگر کاراکتر و متن</h2><div class="field"><label for="unicodeInput">متن، کلمه، عدد یا ایموجی را وارد کنید</label><textarea id="unicodeInput" dir="auto" placeholder="مثلاً: سلام 🌍 123"></textarea></div><div class="row"><button class="btn primary" id="analyzeBtn">تحلیل متن</button><button class="btn" id="sampleBtn">نمونه</button><button class="btn" id="clearUnicode">پاک کردن</button></div><p class="status" id="unicodeStatus" aria-live="polite"></p></article>
@@ -40,6 +40,37 @@
 <article class="card"><h3>مراحل بازگردانی</h3><p class="muted">رنگ تیره = بیت‌های الگو (پیشوند)، رنگ آبی = بیت‌های داده که کنار هم گذاشته می‌شوند تا کدپوینت ساخته شود.</p><div id="binSteps"></div></article>
 </div></section>
 <section id="decode" class="panel" role="tabpanel"><div class="grid"><article class="card"><h2>رمزگشایی بایت‌ها</h2><p class="muted">بایت‌ها را با فاصله یا جداکننده وارد کنید؛ نمونه UTF-8: <span class="mono">D8 B3 D9 84 D8 A7 D9 85</span></p><div class="field"><label for="hexInput">دنباله بایت HEX</label><textarea id="hexInput" class="mono" dir="ltr" placeholder="48 65 6C 6C 6F"></textarea></div><div class="row"><button class="btn primary" id="decodeBtn">رمزگشایی UTF-8</button><button class="btn" id="decodeSample">نمونه فارسی</button></div><p class="status" id="decodeStatus" aria-live="polite"></p><div class="notice">رمزگشایی سخت‌گیرانه انجام می‌شود؛ دنباله UTF-8 نامعتبر به‌جای تبدیل خاموش، با خطا گزارش می‌شود.</div><h3>خروجی</h3><div id="decodeOutput" class="bigchar" dir="auto">—</div></article></div></section>
+<section id="printer" class="panel" role="tabpanel"><div class="grid">
+<article class="card"><h2>پرینتر سوزنی ۹ سوزنی (Dot Matrix) — آموزش گام‌به‌گام</h2><p class="muted">هر چه در تب Unicode بنویسید همین‌جا چاپ می‌شود؛ یا تصویر بدهید. روی یک کاغذ سفید مربع چاپ می‌شود و می‌توانید تراز (راست، وسط، چپ) و اندازه را انتخاب کنید. برای دیدن کامل ماشین، سرعت را روی «آموزشی» بگذارید: سه ستون اول به‌صورت حرکت آهسته نشان داده می‌شود، بعد با سرعت معمولی ادامه می‌دهد. متن مثل درایورهای واقعی به‌صورت تصویر نقطه‌ای (Bit-image) چاپ می‌شود، چون ROM پرینترهای قدیمی فقط ASCII دارد.</p>
+<div class="field"><label for="prText">متن برای چاپ (از تب Unicode پر می‌شود)</label><textarea id="prText" dir="auto">سلام Hello 😀</textarea></div>
+<div class="row"><label for="prAlign">تراز</label><select id="prAlign"><option value="right">راست</option><option value="center" selected>وسط</option><option value="left">چپ</option></select><label for="prSize">اندازه</label><select id="prSize"><option value="auto" selected>خودکار (بهترین)</option><option value="s">کوچک</option><option value="m">متوسط</option><option value="l">بزرگ</option></select><label for="prSpeed">سرعت</label><select id="prSpeed"><option value="learn" selected>آموزشی (۳ ستون آهسته)</option><option value="2.5">آرام</option><option value="7">معمولی</option><option value="22">سریع</option><option value="90">خیلی سریع</option></select></div>
+<div class="row"><button class="btn primary" id="prGo">چاپ / ادامه</button><button class="btn" id="prTextMode">چاپ متن</button><button class="btn" id="prSlow">۱ ستون آهسته</button><label class="btn" for="prFile">انتخاب تصویر…</label><input id="prFile" type="file" accept="image/*" hidden><button class="btn" id="prDemo">نمونه: دوربین</button><button class="btn" id="prPause">توقف</button><button class="btn" id="prNew">کاغذ جدید</button><label for="prThr">روشنایی تصویر</label><input id="prThr" type="range" min="-60" max="60" value="0"></div>
+<p class="status" id="prStatus" aria-live="polite">آماده است. «چاپ متن» را بزنید یا تصویر انتخاب کنید.</p></article>
+<article class="card"><h3>مراحل چاپ (توضیح زنده)</h3><ol id="prSteps" class="prsteps"></ol><div id="prNarr" class="notice" aria-live="polite"></div></article>
+<article class="card"><h3>پرینتر (نمای جلو) — قطعه‌ی فعال با کادر زرد مشخص می‌شود</h3><canvas id="prFront" class="prcv" width="560" height="360" role="img" aria-label="نمای جلوی پرینتر سوزنی با کاریج، ریبون، غلتک و کاغذ"></canvas></article>
+<article class="card"><h3>ذره‌بین: نقطه‌ها و ۹ سوزن</h3><canvas id="prMag" class="prcv" width="560" height="350" role="img" aria-label="بزرگ‌نمایی نقطه‌های چاپ‌شده و سوزن‌های سر چاپ"></canvas></article>
+<article class="card"><h3>برش جانبی سر چاپ: سلونوئید ← سوزن ← ریبون ← کاغذ ← غلتک</h3><canvas id="prSide" class="prcv" width="560" height="260" role="img" aria-label="برش جانبی سر چاپ"></canvas></article>
+<article class="card"><h3>یک چرخه‌ی شلیک (زمان‌بندی، آرام‌شده)</h3><canvas id="prScope" class="prcv" width="560" height="220" role="img" aria-label="نمودار پالس انکودر، فرمان درایور، جریان سلونوئید و موقعیت سوزن"></canvas><p class="muted">در سخت‌افزار واقعی این چرخه حدود یک میلی‌ثانیه طول می‌کشد؛ اینجا برای فهمیدن کند شده است.</p></article>
+<article class="card"><h3>کاغذ چاپ‌شده (برگه‌ی سفید مربع)</h3><canvas id="prOut" class="prpaper" width="480" height="486" role="img" aria-label="کاغذ سفید مربع چاپ‌شده"></canvas></article>
+<article class="card"><h3>برد کنترل و موتورها (زنده)</h3><div id="prPanel"></div></article>
+<article class="card"><h3>قطعات پرینتر سوزنی</h3><details open><summary>مکانیک و الکترونیک (اعداد معمول‌اند؛ مدل‌ها فرق می‌کنند)</summary><ul class="prparts">
+<li><b>سر چاپ ۹ سوزنی:</b> ۹ سوزن فولادی در یک ستون عمودی؛ هر سوزن به آرمیچر و یک سلونوئید وصل است. فاصله‌ی سوزن‌ها حدود ۱/۷۲ اینچ است.</li>
+<li><b>سلونوئید (کویل):</b> با عبور جریان کوتاه (چند صد میکروثانیه) میدان مغناطیسی می‌سازد و آرمیچر را می‌زند؛ سوزن جلو می‌رود. فنر برگشت آن را به عقب می‌آورد.</li>
+<li><b>ریبون و کارتریج:</b> نوار پارچه‌ای آغشته به جوهر به‌شکل حلقه‌ی بی‌انتها؛ با هر حرکت کمی جلو می‌رود تا یک نقطه‌ی ریبون را نسابد.</li>
+<li><b>ماسک ریبون:</b> صفحه‌ی فلزی با شکاف که ریبون را فقط جلوی سوزن‌ها نگه می‌دارد.</li>
+<li><b>غلتک (Platen):</b> استوانه‌ی لاستیکی سخت؛ پشتیبان ضربه است و کاغذ را می‌چرخاند.</li>
+<li><b>تراکتور (Pin-feed):</b> چرخ‌دنده‌هایی که در سوراخ‌های کناری کاغذ پیوسته می‌روند و کاغذ را هم‌تراز نگه می‌دارند.</li>
+<li><b>موتور پله‌ای تغذیه + چرخ‌دنده‌ها:</b> بعد از هر خط ۹ ردیفی، کاغذ را با گام‌های ریز جلو می‌برد (Line Feed).</li>
+<li><b>کاریج و شفت راهنما:</b> سر چاپ و کارتریج روی کاریج‌اند که روی میله‌های صیقلی می‌لغزد.</li>
+<li><b>موتور کاریج و تسمه‌ی تایمینگ:</b> موتور (DC با انکودر یا پله‌ای) از طریق تسمه‌ی دندانه‌دار کاریج را می‌کشد.</li>
+<li><b>انکودر و سنسور خانه:</b> نوار شیاردار و حسگر نوری موقعیت دقیق سر چاپ را به برد می‌گویند؛ سوزن‌ها دقیقاً در همان ستون شلیک می‌شوند.</li>
+<li><b>برد کنترل:</b> میکروکنترلر، ROM فونت‌ها، RAM بافر خط، و درایورهای ترانزیستوری (دارلینگتون) که جریان سلونوئیدها را کنترل می‌کنند.</li>
+<li><b>درگاه موازی Centronics:</b> ۸ خط داده به‌علاوه‌ی STROBE، BUSY و ACK برای دست‌دهی با رایانه.</li>
+<li><b>حسگرها:</b> حسگر انتهای کاغذ، دمای سر چاپ (ترمیستور) و موقعیت خانه.</li>
+<li><b>منبع تغذیه:</b> برای سلونوئیدها و موتورها ولتاژی بالاتر از منطق ۵ ولتی لازم است.</li>
+<li><b>چاپ دوطرفه و جستجوی منطقی:</b> هر خط در یک جهت چاپ می‌شود و سر چاپ جهت بعدی را طوری انتخاب می‌کند که کمترین مسیر خالی را طی کند؛ بخش‌های بدون نقطه با سرعت بالا طی می‌شوند.</li>
+</ul></details></article>
+</div></section>
 <section id="hardware" class="panel" role="tabpanel"><div class="grid">
 <article class="card"><h2>شبیه‌ساز سخت‌افزار: از ALU تا سلول DRAM</h2><p class="muted">هر بایت UTF-8 همان‌طور که در سخت‌افزار ساخته و ذخیره می‌شود نمایش داده می‌شود: ALU با شیفت و ماسک بایت را می‌سازد، ثبات‌ها آن را نگه می‌دارند، گذرگاه‌های آدرس/داده/کنترل سیگنال می‌برند و در ماژول DRAM هر بیت در خازن یک تراشه جداگانه ذخیره می‌شود. این یک مدل آموزشی ۸ بیتی است؛ در رایانه واقعی گذرگاه ۶۴ بیتی، burst، bank و cache هم وجود دارد.</p><div class="row"><button class="btn primary" id="hwStart">شروع پردازش</button><button class="btn" id="hwStep">گام بعدی</button><button class="btn" id="hwPause">توقف</button><button class="btn" id="hwReset">بازنشانی</button><label for="hwSpeed">سرعت</label><select id="hwSpeed"><option value="1500">خیلی آرام</option><option value="900">آرام</option><option value="500" selected>معمولی</option><option value="220">سریع</option></select></div><p class="status" id="hwStatus" aria-live="polite">برای شروع، متن را در بخش Unicode وارد کنید.</p></article>
 <article class="card"><h3>برد: CPU ↔ گذرگاه‌ها ↔ ماژول DRAM</h3><svg id="hwBoard" class="hwsvg" viewBox="0 0 420 696" role="img" aria-label="نمای برد: پردازنده، گذرگاه‌های آدرس و داده و کنترل، و ماژول DRAM با هشت تراشه"></svg><div class="circuit-legend"><span>زرد/کهربایی = جزء فعال</span><span>سبز = بیت ۱</span><span>آبی = بیت ۰</span><span>کهربایی روی کنترل = سیگنال فعال (active-low)</span></div></article>
@@ -96,7 +127,7 @@ function renderAscii(){const q=$("asciiSearch").value.trim().toLowerCase(),mode=
  const tr=document.createElement("tr");if(typedCp.has(n))tr.className="hit";[ch,String(n),n.toString(16).toUpperCase().padStart(2,"0"),n.toString(2).padStart(7,"0"),name].forEach((v,i)=>{const td=document.createElement("td");td.textContent=v;td.className=i===0?"charcell":i>0&&i<4?"code":"";tr.appendChild(td)});body.appendChild(tr)}
 }
 function decode(){try{const raw=$("hexInput").value.trim();if(!raw)throw Error("ابتدا بایت‌ها را وارد کنید.");const tokens=raw.split(/[\s,;:-]+/).filter(Boolean);if(tokens.some(x=>!/^(?:0x)?[0-9a-fA-F]{1,2}$/.test(x)))throw Error("قالب HEX نامعتبر است؛ هر بایت باید بین ۰۰ تا FF باشد.");const arr=Uint8Array.from(tokens.map(x=>parseInt(x.replace(/^0x/i,""),16)));const out=new TextDecoder("utf-8",{fatal:true}).decode(arr);$("decodeOutput").textContent=out||"متن خالی";$("decodeStatus").textContent="رمزگشایی UTF-8 با موفقیت انجام شد."}catch(e){$("decodeOutput").textContent="—";$("decodeStatus").textContent=e.message}}
-document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b===btn)));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.tab));if(btn.dataset.tab==="hardware"&&hwOps.length&&hwIndex===0&&hwPhase<0)hwStart()}));
+document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b===btn)));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.tab));if(btn.dataset.tab==="hardware"&&hwOps.length&&hwIndex===0&&hwPhase<0)hwStart();if(btn.dataset.tab==="printer"){prRedrawAll();prAuto()}}));
 $("unicodeInput").addEventListener("input",onUnicodeInput);
 $("openHardwareTab").addEventListener("click",()=>document.querySelector('[data-tab="hardware"]').click());
 $("analyzeBtn").addEventListener("click",onUnicodeInput);$("sampleBtn").addEventListener("click",()=>{$("unicodeInput").value="سلام 🌍 123";onUnicodeInput()});$("clearUnicode").addEventListener("click",()=>{$("unicodeInput").value="";onUnicodeInput()});
@@ -155,7 +186,7 @@ function syncAscii(s){const cps=Array.from(s,c=>c.codePointAt(0)),box=$("asciiTe
 function syncDecode(s){const b=new TextEncoder().encode(s);if(!b.length){$("hexInput").value="";$("decodeOutput").textContent="—";$("decodeStatus").textContent="";return}$("hexInput").value=bytesHex(b);decode()}
 function syncAbout(s){const cps=Array.from(s),ascii=cps.every(c=>c.codePointAt(0)<128);
  $("aboutLive").textContent=cps.length?fmt(cps.length)+" کدپوینت · UTF-8: "+fmt(new TextEncoder().encode(s).length)+" بایت · UTF-16: "+fmt(s.length*2)+" بایت · UTF-32: "+fmt(cps.length*4)+" بایت · "+(ascii?"فقط ASCII (در UTF-8 بایت‌ها با ASCII یکسان‌اند)":"شامل نویسه‌های غیر ASCII"):"متنی نوشته نشده است."}
-function onUnicodeInput(){const s=$("unicodeInput").value;analyze(s);$("byteInput").value=s;renderBytes();syncAscii(s);syncDecode(s);syncBinary(s);syncAbout(s);updateLiveHardware(s);hwStop();hwPrepare()}
+function onUnicodeInput(){const s=$("unicodeInput").value;analyze(s);$("byteInput").value=s;renderBytes();syncAscii(s);syncDecode(s);syncBinary(s);syncPrinter(s);syncAbout(s);updateLiveHardware(s);hwStop();hwPrepare()}
 
 const CHX=[],CHY=[];
 function hwBuildBoard(){
@@ -298,5 +329,198 @@ function syncBinary(s){$("binEnc").value="utf8";$("binInput").value=s?bitsOf(s):
 $("binInput").addEventListener("input",binRun);$("binEnc").addEventListener("change",binRun);$("binGo").addEventListener("click",binRun);
 [["binS1","Hi"],["binS2","سلام"],["binS3","😀"]].forEach(([id,t])=>$(id).addEventListener("click",()=>{$("binEnc").value="utf8";$("binInput").value=bitsOf(t);binRun()}));
 
-hwBuildAll();analyze("");renderBytes();renderAscii();updateLiveHardware("");syncAscii("");syncAbout("");hwPrepare();
+/* ===== پرینتر سوزنی ۹ سوزنی (آموزشی) ===== */
+const PRS=2,PRMX=30,PRPAD=140,PRW=240,PRH=243,PRPW=540,PRLY=250;
+const PR={W:PRW,mode:"text",img:null,bmp:null,printed:null,rows:PRH,total:PRH/9,ext:[],sw:0,col:0,dir:1,startC:0,endC:0,state:"idle",paused:false,raf:0,scroll:0,fp:0,feedF:6,speed:7,fire:Array(9).fill(0),bits:0,temp:25,ribbon:0,P:null,pctx:null,octx:null,mt:0,mdone:false,learnLeft:0,scopeT:0,recv:0,recvF:30,dbyte:0,stage:-1,lastKey:"",imgId:0};
+const STG=[
+ ["۱) دریافت داده","رایانه بایت‌ها را از درگاه Centronics می‌فرستد؛ هر بایت با یک پالس STROBE گرفته می‌شود و برد کنترل آن را در بافر RAM می‌ریزد (BUSY و ACK دست‌دهی می‌کنند)."],
+ ["۲) ساخت ستون‌های ۹ بیتی","میکروکنترلر صفحه را به ستون‌های ۹ بیتی تقسیم می‌کند. هر بیت یک سوزن است: ۱ یعنی «شلیک»، ۰ یعنی «ساکت»."],
+ ["۳) رفتن به اولین نقطه (جستجوی منطقی)","موتور کاریج با تسمه‌ی تایمینگ سر چاپ را به اولین نقطه‌ی این خط می‌برد. جهت چاپ طوری انتخاب می‌شود که مسیر خالی کوتاه‌تر باشد."],
+ ["۴) هم‌زمانی با انکودر","نوار شیاردار انکودر با هر ستون یک پالس می‌دهد. برد با شمارش پالس‌ها دقیقاً می‌داند سر چاپ کجاست و فرمان شلیک را در لحظه‌ی درست می‌دهد."],
+ ["۵) شلیک: جریان در سلونوئید","درایور (ترانزیستور دارلینگتون) برای سوزن‌های روشن جریان کوتاهی به سلونوئید می‌دهد. جریان به‌صورت نمایی بالا می‌رود، میدان مغناطیسی می‌سازد و آرمیچر سوزن را جلو می‌زند."],
+ ["۶) ضربه و انتقال جوهر","سوزن ریبون را به کاغذ می‌کوبد؛ غلتک لاستیکی پشت کاغذ ضربه را تحمل می‌کند و یک نقطه‌ی جوهری روی کاغذ می‌ماند."],
+ ["۷) برگشت سوزن و حرکت ریبون","فنر سوزن را به عقب برمی‌گرداند و ریبون کمی جلو می‌رود تا نقطه‌ی بعدی از جای تازه‌ی ریبون بخورد."],
+ ["۸) تغذیه‌ی خط (Line Feed)","وقتی ردیف ۹ نقطه‌ای تمام شد، موتور پله‌ای غلتک و تراکتور را می‌چرخاند و کاغذ ۹ ردیف نقطه بالا می‌رود."],
+ ["۹) خط بعدی در جهت مخالف","خط بعد برعکس چاپ می‌شود تا هیچ برگشت خالی نداشته باشیم (چاپ دوطرفه). این چرخه تا پایان صفحه تکرار می‌شود."]];
+const prRR=(g,x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+const prPin=t=>t<.28?0:t<.5?(t-.28)/.22:t<.56?1:t<.82?1-(t-.56)/.26:0;
+const prCur=t=>t<.22?0:t<.5?1-Math.exp(-(t-.22)/.09):(1-Math.exp(-.28/.09))*Math.exp(-(t-.5)/.06);
+const prFont=px=>"700 "+px+"px Vazirmatn,Tahoma,'Segoe UI Emoji','Noto Color Emoji',sans-serif";
+function prWrap(c,txt,maxW){const out=[];txt.split("\n").forEach(par=>{let cur="";for(const w of par.split(" ")){const t=cur?cur+" "+w:w;if(c.measureText(t).width<=maxW){cur=t;continue}
+  if(cur){out.push(cur);cur=""}let seg="";for(const ch of Array.from(w)){if(c.measureText(seg+ch).width>maxW&&seg){out.push(seg);seg=ch}else seg+=ch}cur=seg}out.push(cur)});return out}
+function prLayout(){
+ const W=PR.W,H=PRH,M=8,al=$("prAlign").value,sz=$("prSize").value,cv=document.createElement("canvas");cv.width=W;cv.height=H;
+ const c=cv.getContext("2d",{willReadFrequently:true});c.fillStyle="#fff";c.fillRect(0,0,W,H);const bmp=new Uint8Array(W*H);
+ if(PR.mode==="image"&&PR.img){
+  const iw=PR.img.width||PR.img.naturalWidth,ih=PR.img.height||PR.img.naturalHeight,fit=Math.min((W-2*M)/iw,(H-2*M)/ih),k={auto:1,s:.35,m:.6,l:.85}[sz],w=Math.max(8,Math.round(iw*fit*k)),h=Math.max(8,Math.round(ih*fit*k));
+  const x=al==="left"?M:al==="right"?W-M-w:Math.round((W-w)/2);c.drawImage(PR.img,x,M,w,h);
+  const d=c.getImageData(0,0,W,H).data,g=new Float32Array(W*H),br=Number($("prThr").value);
+  for(let i=0;i<W*H;i++)g[i]=.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2]+br;
+  for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++){const i=y*W+xx,o=g[i],n=o<128?0:255,e=o-n;bmp[i]=n===0?1:0;
+   if(xx+1<W)g[i+1]+=e*7/16;if(y+1<H){if(xx>0)g[i+W-1]+=e*3/16;g[i+W]+=e*5/16;if(xx+1<W)g[i+W+1]+=e/16}}
+  return bmp}
+ const txt=$("prText").value;let px=sz==="auto"?34:{s:11,m:17,l:26}[sz],lines=[];
+ for(;px>=8;px--){c.font=prFont(px);lines=prWrap(c,txt,W-2*M);if(lines.length*Math.round(px*1.3)<=H-2*M)break}
+ const lh=Math.round(px*1.3);lines=lines.slice(0,Math.floor((H-2*M)/lh));
+ c.fillStyle="#000";c.font=prFont(px);c.textBaseline="middle";const rtl=/[\u0590-\u08FF]/.test(txt);c.direction=rtl?"rtl":"ltr";c.textAlign=al;
+ const x=al==="left"?M:al==="right"?W-M:W/2;lines.forEach((l,i)=>c.fillText(l,x,M+i*lh+lh/2));
+ const d=c.getImageData(0,0,W,H).data;for(let i=0;i<W*H;i++)bmp[i]=(.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2])<150?1:0;return bmp}
+function prDemoCanvas(){const c=document.createElement("canvas");c.width=240;c.height=180;const g=c.getContext("2d");
+ const bg=g.createLinearGradient(0,0,0,180);bg.addColorStop(0,"#fff");bg.addColorStop(1,"#aaa");g.fillStyle=bg;g.fillRect(0,0,240,180);
+ g.fillStyle="#2c2c2c";prRR(g,26,52,188,104,14);g.fill();g.fillStyle="#555";prRR(g,84,36,50,22,6);g.fill();g.fillStyle="#9a9a9a";g.fillRect(40,66,34,12);g.fillStyle="#d04030";g.beginPath();g.arc(188,70,6,0,7);g.fill();
+ let r=g.createRadialGradient(120,108,4,120,108,42);r.addColorStop(0,"#ccc");r.addColorStop(.5,"#555");r.addColorStop(1,"#111");g.fillStyle=r;g.beginPath();g.arc(120,108,42,0,7);g.fill();
+ g.fillStyle="#0a0a0a";g.beginPath();g.arc(120,108,24,0,7);g.fill();r=g.createRadialGradient(112,100,1,112,100,12);r.addColorStop(0,"#fff");r.addColorStop(1,"#0a0a0a");g.fillStyle=r;g.beginPath();g.arc(114,102,12,0,7);g.fill();return c}
+function prPaperFill(g,w,h){g.fillStyle="#fdfcf8";g.fillRect(0,0,w,h);g.fillStyle="#2b2823";for(let y=0;y<h;y+=80){g.beginPath();g.arc(15,y+40,5.5,0,7);g.arc(w-15,y+40,5.5,0,7);g.fill()}
+ g.strokeStyle="#d6d0c0";g.lineWidth=1;g.setLineDash([3,4]);g.beginPath();g.moveTo(30,0);g.lineTo(30,h);g.moveTo(w-30,0);g.lineTo(w-30,h);g.stroke();g.setLineDash([])}
+function prNewPaper(){const P=PR.P=document.createElement("canvas");P.width=PRPW;P.height=(PRH+PRPAD+60)*PRS;PR.pctx=P.getContext("2d");prPaperFill(PR.pctx,PRPW,P.height);
+ const o=$("prOut");o.width=PRW*PRS;o.height=PRH*PRS;PR.octx=o.getContext("2d");PR.octx.fillStyle="#fff";PR.octx.fillRect(0,0,o.width,o.height);PR.scroll=0;PR.sw=0;PR.bits=0;PR.printed=new Uint8Array(PRW*PRH)}
+function prDot(g,x,y){g.fillStyle="rgba(14,16,34,"+(0.82+Math.random()*.18)+")";g.beginPath();g.arc(x,y,.95+Math.random()*.2,0,6.3);g.fill()}
+function prColBits(c,sw){sw=sw===undefined?PR.sw:sw;let b=0;for(let j=0;j<9;j++)if(PR.bmp[(sw*9+j)*PR.W+c])b|=1<<j;return b}
+function prPlace(c,bits){const base=PR.sw*9;for(let j=0;j<9;j++)if((bits>>j)&1){const x=PRMX+c*PRS+1;prDot(PR.pctx,x,(base+j+PRPAD)*PRS+1);prDot(PR.octx,c*PRS+1,(base+j)*PRS+1);PR.printed[(base+j)*PR.W+c]=1}
+ if(bits){let n=0;for(let j=0;j<9;j++)n+=(bits>>j)&1;PR.temp=Math.min(95,PR.temp+n*.12)}}
+function prFire(c){const b=prColBits(c);if(b){prPlace(c,b);for(let j=0;j<9;j++)if((b>>j)&1)PR.fire[j]=1}PR.bits=b;return b}
+function prBuild(){
+ if(PR.mode==="image"&&PR.img){}else if(!$("prText").value.trim()){$("prStatus").textContent="متن یا تصویری برای چاپ وجود ندارد. در تب Unicode متنی بنویسید یا تصویری انتخاب کنید.";return false}
+ PR.bmp=prLayout();PR.ext=[];
+ for(let s=0;s<PRH/9;s++){let mn=1e9,mx=-1;for(let c=0;c<PR.W;c++)for(let j=0;j<9;j++)if(PR.bmp[(s*9+j)*PR.W+c]){if(c<mn)mn=c;if(c>mx)mx=c;break}PR.ext.push(mx<0?null:[mn,mx])}
+ PR.total=PRH/9;return true}
+function prBegin(){
+ if(PR.sw>=PR.total){PR.state="done";PR.bits=0;$("prStatus").textContent="چاپ کامل شد. کاغذ سفید را در کادر «کاغذ چاپ‌شده» ببینید.";return}
+ const e=PR.ext[PR.sw];if(!e){PR.state="feed";PR.fp=0;return}
+ const mn=e[0],mx=e[1];PR.dir=Math.abs(PR.col-mn)<=Math.abs(PR.col-mx)?1:-1;PR.startC=PR.dir>0?mn:mx;PR.endC=PR.dir>0?mx:mn;PR.state="seek"}
+function prTick(){
+ PR.scopeT+=.04;if(PR.paused)return;const st=PR.state;if(st==="idle"||st==="done")return;
+ if(st==="recv"){PR.recv++;PR.bits=0;PR.dbyte=prColBits(Math.floor(PR.recv*PR.W/PR.recvF)%PR.W,Math.floor(PR.recv/4)%PR.total)&255;if(PR.recv>=PR.recvF)prBegin();return}
+ if(st==="seek"){PR.bits=0;const sp=Math.max(PR.speed*3,10),d=PR.startC-PR.col;if(Math.abs(d)<=sp){PR.col=PR.startC;PR.state="print"}else PR.col+=Math.sign(d)*sp;return}
+ if(st==="print"){PR.ribbon+=.4;
+  if(PR.learnLeft>0){let c=Math.round(PR.col),b=prColBits(c);
+   while(!b&&c!==PR.endC){PR.col+=PR.dir;c=Math.round(PR.col);b=prColBits(c)}
+   if(!b){PR.state="feed";PR.fp=0;PR.bits=0;return}
+   PR.mt+=1/70;const t=PR.mt;PR.bits=t>=.22?b:0;for(let j=0;j<9;j++)PR.fire[j]=((b>>j)&1)?prPin(t):0;
+   if(t>=.5&&!PR.mdone){prPlace(c,b);PR.mdone=true}
+   if(t>=1){PR.mt=0;PR.mdone=false;PR.learnLeft--;if(c===PR.endC){PR.state="feed";PR.fp=0;PR.bits=0}else PR.col+=PR.dir}
+   return}
+  let b=PR.speed;
+  while(b>0){const c=Math.round(PR.col);b-=prFire(c)?1:.25;if(c===PR.endC){PR.state="feed";PR.fp=0;PR.bits=0;break}PR.col+=PR.dir}return}
+ if(st==="feed"){PR.fp+=1/PR.feedF;PR.scroll=PR.sw*9+9*Math.min(PR.fp,1);if(PR.fp>=1){PR.sw++;PR.scroll=PR.sw*9;prBegin()}}}
+function prStage(){const s=PR.state;if(s==="idle")return -1;if(s==="done")return -2;if(s==="recv")return PR.recv<PR.recvF*.5?0:1;if(s==="seek")return PR.sw>0?8:2;if(s==="feed")return 7;
+ const t=PR.learnLeft>0?PR.mt:PR.scopeT%1;return t<.2?3:t<.5?4:t<.7?5:6}
+const PR_ST={idle:"آماده",recv:"دریافت داده در بافر",seek:"حرکت سریع به اولین نقطه",print:"در حال چاپ",feed:"تغذیه‌ی خط",done:"پایان"};
+function prRedrawAll(){PR.stage=prStage();prDraw();prMag();prSide();prScope();prPanel();prSteps()}
+function prLoop(){if(PR.raf)return;const f=()=>{prTick();prRedrawAll();if(!(PR.state==="print"&&PR.learnLeft>0))PR.fire=PR.fire.map(v=>Math.max(0,v-.12));PR.temp=Math.max(25,PR.temp-.05);
+  if(PR.state==="idle"||PR.state==="done"){PR.raf=0;PR.fire=Array(9).fill(0);prRedrawAll();return}PR.raf=requestAnimationFrame(f)};PR.raf=requestAnimationFrame(f)}
+function prSpd(){const v=$("prSpeed").value;PR.speed=v==="learn"?7:Number(v);PR.feedF=PR.speed>50?1:PR.speed>15?3:PR.speed>5?6:10}
+function prStart(){if(!prBuild())return;prNewPaper();prSpd();PR.paused=false;PR.col=Math.min(PR.col,PRW-1);PR.state="recv";PR.recv=0;const learn=$("prSpeed").value==="learn";PR.recvF=learn?90:30;PR.learnLeft=learn?3:0;PR.mt=0;PR.mdone=false;
+ PR.lastKey=PR.mode==="image"?"img"+PR.imgId+"|"+$("prAlign").value+"|"+$("prSize").value:$("prText").value+"|"+$("prAlign").value+"|"+$("prSize").value;
+ $("prStatus").textContent="چاپ شروع شد ("+(PR.mode==="image"?"تصویر با halftone Floyd–Steinberg":"متن به‌صورت Bit-image")+"). مراحل را در کادر «مراحل چاپ» دنبال کنید.";prLoop()}
+function prGo(force){if(PR.paused&&PR.state!=="idle"&&PR.state!=="done"){PR.paused=false;prLoop();return}if(!force&&PR.raf&&!PR.paused&&PR.state!=="idle"&&PR.state!=="done")return;prStart()}
+function prAuto(){const t=$("prText").value;if(PR.mode==="text"&&t.trim()&&(PR.state==="idle"||PR.state==="done")&&PR.lastKey!==t+"|"+$("prAlign").value+"|"+$("prSize").value)prStart()}
+function prHL(g,x,y,w,h,col,label){g.save();g.strokeStyle=col;g.lineWidth=3;g.setLineDash([6,4]);g.lineDashOffset=-(performance.now()/40)%10;g.strokeRect(x,y,w,h);g.setLineDash([]);g.font="12px Tahoma,Vazirmatn,sans-serif";g.textAlign="center";g.textBaseline="middle";g.lineWidth=3;g.strokeStyle="#000";g.strokeText(label,x+w/2,y-9);g.fillStyle=col;g.fillText(label,x+w/2,y-9);g.restore()}
+function prDraw(){
+ const cv=$("prFront"),g=cv.getContext("2d"),W=cv.width,H=cv.height,L=PRLY;
+ g.fillStyle="#2b2823";g.fillRect(0,0,W,H);
+ if(PR.P)g.drawImage(PR.P,0,(PR.scroll+PRPAD+4)*PRS-L,PRPW,L+14,10,0,PRPW,L+14);
+ g.fillStyle="#1a1816";g.fillRect(0,0,10,H);g.fillRect(W-10,0,10,H);
+ const hx=10+PRMX+(PR.col+.5)*PRS;
+ let m=g.createLinearGradient(0,L-34,0,L-28);m.addColorStop(0,"#eee");m.addColorStop(1,"#777");g.fillStyle=m;g.fillRect(10,L-34,W-20,6);g.fillRect(10,L-22,W-20,4);
+ g.strokeStyle="#222";g.lineWidth=4;g.setLineDash([4,3]);g.lineDashOffset=-hx*.5;g.beginPath();g.moveTo(40,L-66);g.lineTo(W-40,L-66);g.stroke();g.setLineDash([]);
+ g.strokeStyle="#aaa";g.lineWidth=1;g.beginPath();for(let x=40;x<W-40;x+=4){g.moveTo(x,L-82);g.lineTo(x,L-76)}g.stroke();
+ g.fillStyle="#555";g.beginPath();g.arc(40,L-66,10,0,7);g.arc(W-40,L-66,8,0,7);g.fill();g.strokeStyle="#ddd";g.lineWidth=1.5;g.beginPath();const a=hx*.08;g.moveTo(40+Math.cos(a)*8,L-66+Math.sin(a)*8);g.lineTo(40-Math.cos(a)*8,L-66-Math.sin(a)*8);g.stroke();
+ m=g.createLinearGradient(0,L+14,0,L+24);m.addColorStop(0,"#cfd2d6");m.addColorStop(1,"#6a6d72");g.fillStyle=m;g.fillRect(10,L+14,W-20,10);
+ m=g.createLinearGradient(0,L+24,0,H);m.addColorStop(0,"#2e2e30");m.addColorStop(.35,"#555559");m.addColorStop(1,"#101012");g.fillStyle=m;g.fillRect(10,L+24,W-20,H-L-24);
+ g.strokeStyle="rgba(255,255,255,.12)";g.lineWidth=2;const off=(PR.scroll*PRS)%28;for(let y=L+30-off;y<H;y+=28)if(y>L+24){g.beginPath();g.moveTo(10,y);g.lineTo(W-10,y);g.stroke()}
+ [25,W-25].forEach(x=>{g.fillStyle="#3a3a3e";prRR(g,x-17,L-118,34,56,4);g.fill();g.fillStyle="#666";g.beginPath();g.arc(x,L-62,12,0,7);g.fill();g.fillStyle="#ccc";const ang=PR.scroll*PRS/12;for(let t=0;t<8;t++){const q=ang+t*Math.PI/4;g.beginPath();g.arc(x+Math.cos(q)*12,L-62+Math.sin(q)*12,2,0,7);g.fill()}});
+ g.fillStyle="#3b3d42";prRR(g,hx-40,L-60,80,38,5);g.fill();g.fillStyle="#1d2a4a";prRR(g,hx-46,L-78,92,18,4);g.fill();
+ g.strokeStyle="#8aa0c8";g.lineWidth=1;for(let t=0;t<9;t++){const x=hx-40+((t*10+PR.ribbon*3)%80);g.beginPath();g.moveTo(x,L-76);g.lineTo(x,L-62);g.stroke()}
+ g.fillStyle="#777";g.fillRect(hx-9,L-24,18,12);g.fillStyle="#222";g.fillRect(hx-6,L-14,12,26);g.fillStyle="rgba(22,35,63,.55)";g.fillRect(hx-26,L-12,52,24);
+ g.fillStyle="#ffd34d";for(let j=0;j<9;j++)if(PR.fire[j]>.3){g.beginPath();g.arc(hx,L+(j-4)*PRS,2.3,0,7);g.fill()}
+ g.font="11px Tahoma,Vazirmatn,sans-serif";g.textAlign="center";g.textBaseline="middle";g.lineWidth=3;g.strokeStyle="#000";g.fillStyle="#ffe9a8";
+ [["غلتک لاستیکی (Platen)",280,L+52],["کاغذ پیوسته · تراکتور",100,L+84],["موتور پله‌ای تغذیه",470,L+84]].forEach(([t,x,y])=>{g.strokeText(t,x,y);g.fillText(t,x,y)});
+ const s=PR.stage;
+ if(s===2||s===8)prHL(g,30,L-84,W-60,32,"#ffb020","موتور و تسمه‌ی تایمینگ کاریج");
+ if(s===3)prHL(g,30,L-92,W-60,18,"#4de3ff","انکودر (نوار شیاردار + حسگر نوری)");
+ if(s===4||s===5)prHL(g,hx-32,L-18,64,36,"#ffd34d","سر چاپ ۹ سوزنی");
+ if(s===6)prHL(g,hx-52,L-82,104,28,"#8fb4ff","ریبون و کارتریج");
+ if(s===7)prHL(g,12,L+26,W-24,50,"#3ddc84","غلتک + تراکتور (موتور پله‌ای)");
+ if(s>=0){g.fillStyle="rgba(0,0,0,.6)";g.fillRect(10,0,W-20,26);g.fillStyle="#ffe9a8";g.font="bold 13px Tahoma,Vazirmatn,sans-serif";g.fillText("مرحله "+STG[s][0],W/2,14)}}
+function prMag(){
+ const cv=$("prMag"),g=cv.getContext("2d"),W=cv.width,H=cv.height,N=29,cell=W/N,R=15;
+ g.fillStyle="#f6f3ea";g.fillRect(0,0,W,H);if(!PR.bmp){g.fillStyle="#999";g.font="13px Tahoma,sans-serif";g.textAlign="center";g.fillText("با شروع چاپ، نقطه‌ها اینجا بزرگ‌نمایی می‌شوند",W/2,H/2);return}
+ const hc=Math.round(PR.col),c0=hc-14,r0=PR.sw*9-3,mid=Math.floor(N/2);
+ g.fillStyle="rgba(255,211,77,.18)";g.fillRect(0,3*cell,W,9*cell);
+ g.strokeStyle="rgba(0,0,0,.07)";g.lineWidth=1;g.beginPath();for(let i=0;i<=N;i++){g.moveTo(i*cell,0);g.lineTo(i*cell,R*cell)}for(let i=0;i<=R;i++){g.moveTo(0,i*cell);g.lineTo(W,i*cell)}g.stroke();
+ for(let rr=0;rr<R;rr++)for(let cc=0;cc<N;cc++){const r=r0+rr,c=c0+cc;if(r<0||r>=PRH||c<0||c>=PR.W)continue;const i=r*PR.W+c;if(!PR.bmp[i])continue;const x=cc*cell+cell/2,y=rr*cell+cell/2;
+  g.beginPath();g.arc(x,y,cell*.36,0,7);if(PR.printed[i]){g.fillStyle="#12142a";g.fill()}else{g.strokeStyle="rgba(0,0,0,.28)";g.lineWidth=1.5;g.setLineDash([3,3]);g.stroke();g.setLineDash([])}}
+ const bits=PR.state==="print"?(PR.learnLeft>0?prColBits(hc):PR.bits):0,hxm=mid*cell+cell/2;
+ g.fillStyle="rgba(50,60,90,.85)";g.fillRect(hxm-cell*.75,2.2*cell,cell*1.5,9.6*cell);
+ for(let j=0;j<9;j++){const y=(3+j)*cell+cell/2,on=(bits>>j)&1,p=PR.fire[j];g.beginPath();g.arc(hxm,y,cell*.34+(on?p*cell*.12:0),0,7);g.fillStyle=on?(p>.4?"#ffd34d":"#caa23a"):"#6c7388";g.fill();g.fillStyle="#fff";g.font="9px monospace";g.textAlign="center";g.textBaseline="middle";g.fillText("P"+(j+1),hxm,y)}
+ g.fillStyle="#333";g.font="bold 13px Tahoma,Vazirmatn,sans-serif";g.textAlign="center";g.fillText(PR.dir>0?"سر چاپ از چپ به راست حرکت می‌کند  ▶":"◀  سر چاپ از راست به چپ حرکت می‌کند",W/2,R*cell+16);
+ g.font="11px Tahoma,Vazirmatn,sans-serif";g.fillText("دایره‌ی توپر = نقطه‌ی چاپ‌شده · دایره‌ی خط‌چین = هنوز چاپ نشده",W/2,R*cell+36);g.fillText("P1 تا P9 = سوزن‌ها (زرد = شلیک می‌کند)",W/2,R*cell+54)}
+function prSide(){
+ const cv=$("prSide"),g=cv.getContext("2d");g.fillStyle="#1f1c19";g.fillRect(0,0,560,260);
+ const rg=g.createRadialGradient(650,130,60,650,130,200);rg.addColorStop(0,"#3b3b3d");rg.addColorStop(1,"#121212");g.fillStyle=rg;g.beginPath();g.arc(650,130,190,0,7);g.fill();
+ g.fillStyle="#fdfcf8";g.fillRect(452,10,9,240);
+ g.strokeStyle="#16233f";g.lineWidth=5;g.beginPath();g.moveTo(432,6);for(let y=6;y<=254;y+=2){let dx=0;for(let j=0;j<9;j++){const d=y-(130+(j-4)*14);dx+=PR.fire[j]*14*Math.exp(-d*d/40)}g.lineTo(432+Math.min(dx,18),y)}g.stroke();
+ g.fillStyle="#555";g.fillRect(424,0,5,66);g.fillRect(424,194,5,66);g.fillStyle="#6d6a66";g.fillRect(360,40,50,180);
+ for(let j=0;j<9;j++){const yc=130+(j-4)*24,yj=130+(j-4)*14,p=PR.fire[j];
+  g.fillStyle=p>.2?"#ff9a2e":"#8a5424";g.fillRect(120,yc-7,70,14);g.strokeStyle="rgba(0,0,0,.45)";g.lineWidth=1;g.beginPath();for(let x=126;x<190;x+=6){g.moveTo(x,yc-7);g.lineTo(x,yc+7)}g.stroke();
+  g.fillStyle="#aaa";g.fillRect(190+p*6,yc-4,12,8);
+  g.strokeStyle="#d9dde3";g.lineWidth=2;g.beginPath();g.moveTo(202+p*6,yc);g.lineTo(300,yj);g.lineTo(420+26*p,yj);g.stroke();
+  g.strokeStyle="#c9a24b";g.lineWidth=1;g.beginPath();g.moveTo(306,yj);for(let x=310;x<352;x+=4)g.lineTo(x,yj+((x/4)%2?4:-4));g.lineTo(354,yj);g.stroke();
+  if(p>.55){g.fillStyle="rgba(14,16,34,"+p+")";g.beginPath();g.arc(452,yj,2.2,0,7);g.fill()}}
+ g.font="11px Tahoma,Vazirmatn,sans-serif";g.textAlign="center";g.fillStyle="#ffe9a8";
+ [["سلونوئید (کویل)",155,14],["سوزن + فنر برگشت",300,236],["راهنمای سوزن",385,26],["ریبون",434,256],["کاغذ",456,18],["غلتک",525,130]].forEach(([t,x,y])=>g.fillText(t,x,y))}
+function prScope(){
+ const cv=$("prScope"),g=cv.getContext("2d"),W=cv.width,H=cv.height,X0=130,XW=410,t=(PR.state==="print"&&PR.learnLeft>0)?PR.mt:(PR.state==="print"?PR.scopeT%1:0);
+ g.fillStyle="#10151c";g.fillRect(0,0,W,H);
+ [[0,.2,"rgba(77,227,255,.10)","۴ انکودر"],[.2,.5,"rgba(255,154,46,.12)","۵ شلیک"],[.5,.7,"rgba(255,80,80,.12)","۶ ضربه"],[.7,1,"rgba(61,220,132,.10)","۷ برگشت"]].forEach(([a,b,c,l])=>{g.fillStyle=c;g.fillRect(X0+a*XW,0,(b-a)*XW,H-22);g.fillStyle="#9fb0c8";g.font="11px Tahoma,Vazirmatn,sans-serif";g.textAlign="center";g.fillText(l,X0+(a+b)/2*XW,H-8)});
+ const rows=[["پالس انکودر",x=>x>.05&&x<.15?1:0,"#4de3ff"],["فرمان درایور (گیت)",x=>x>.22&&x<.5?1:0,"#ffb020"],["جریان سلونوئید",prCur,"#ff7a3d"],["موقعیت سوزن",prPin,"#ffd34d"]];
+ rows.forEach(([n,f,col],i)=>{const y0=14+i*46,h=34;g.fillStyle="#c8d4e6";g.font="11px Tahoma,Vazirmatn,sans-serif";g.textAlign="right";g.fillText(n,X0-8,y0+h/2+4);
+  g.strokeStyle="rgba(255,255,255,.08)";g.beginPath();g.moveTo(X0,y0+h);g.lineTo(X0+XW,y0+h);g.stroke();g.strokeStyle=col;g.lineWidth=2;g.beginPath();
+  for(let k=0;k<=200;k++){const x=k/200,y=y0+h-f(x)*h;k?g.lineTo(X0+x*XW,y):g.moveTo(X0+x*XW,y)}g.stroke()});
+ g.strokeStyle="#fff";g.lineWidth=1.5;g.beginPath();g.moveTo(X0+t*XW,4);g.lineTo(X0+t*XW,H-22);g.stroke()}
+function prLamp(id,on){const e=$(id);if(e)e.className=e.className.replace(/ on\b/g,"")+(on?" on":"")}
+function prPanel(){
+ const b=PR.state==="recv"?PR.dbyte:(PR.bits||0),run=PR.state==="print"||PR.state==="seek",enc=Math.round(PR.col);
+ for(let i=0;i<8;i++)prLamp("pd"+i,(b>>i)&1);for(let i=0;i<9;i++)prLamp("pp"+i,((PR.bits||0)>>i)&1);
+ prLamp("lpS",PR.state==="recv"?PR.recv%2===0:!!PR.bits);prLamp("lpA",PR.state==="recv"?PR.recv%2===1:!!PR.bits);prLamp("lpB",PR.state==="feed"||PR.state==="recv");prLamp("lpEA",((enc+1)>>1)&1);prLamp("lpEB",(enc>>1)&1);
+ const fp=PR.state==="feed"?Math.floor(PR.fp*24)%4:-1;for(let i=0;i<4;i++)prLamp("lpF"+i,i===fp);
+ prLamp("lpM",run);prLamp("lpR",PR.state==="print");prLamp("lpO",true);
+ $("prTemp").value=PR.temp;$("prBuf").value=PR.state==="recv"?PR.recv/PR.recvF*100:(PR.state==="idle"?0:100);
+ $("prInfo").textContent="ستون "+fmt(enc+1)+" از "+fmt(PRW)+" · خط "+fmt(Math.min(PR.sw+1,PR.total))+" از "+fmt(PR.total)+" · جهت "+(PR.dir>0?"چپ به راست":"راست به چپ")+" · "+PR_ST[PR.state]+(PR.paused?" (متوقف)":"")+" · دمای سر "+fmt(Math.round(PR.temp))+"°"}
+function prSteps(){
+ const s=PR.stage;for(let i=0;i<STG.length;i++){const e=$("prs"+i);if(e)e.className=i===s?"act":(s===-2||i<s?"dn":"")}
+ let t="برای شروع، «چاپ متن» را بزنید یا یک تصویر انتخاب کنید.";
+ if(s===-2)t="چاپ تمام شد. کاغذ سفید را در کادر «کاغذ چاپ‌شده» ببینید؛ می‌توانید تراز یا اندازه را عوض کنید یا «۱ ستون آهسته» را بزنید.";
+ else if(s>=0){t=STG[s][1];const on=[];for(let j=0;j<9;j++)if(((PR.bits||0)>>j)&1)on.push("P"+(j+1));
+  if(s===4||s===5)t+=on.length?" سوزن‌های روشن در این ستون: "+on.join("، ")+".":"";
+  if(s===2||s===8)t+=" جهت این خط: "+(PR.dir>0?"چپ به راست":"راست به چپ")+".";
+  if(s===0)t+=" پر شدن بافر: "+fmt(Math.round(PR.recv/PR.recvF*100))+"٪.";
+  if(s===7)t+=" شمارنده‌ی خط: "+fmt(PR.sw+1)+" از "+fmt(PR.total)+"."}
+ $("prNarr").textContent=t}
+function prInit(){
+ const L=(id,c)=>`<i id="${id}" class="lamp ${c||""}"></i>`;let d="",p="";for(let i=7;i>=0;i--)d+=L("pd"+i,"g");for(let i=8;i>=0;i--)p+=L("pp"+i);
+ $("prPanel").innerHTML=`<div class="prg"><div><b>درگاه موازی Centronics</b><div class="lampr">DATA ${d}</div><div class="lampr">STROBE ${L("lpS")} BUSY ${L("lpB")} ACK ${L("lpA")}</div><div>بافر RAM <progress id="prBuf" max="100" value="0"></progress></div></div>
+<div><b>خروجی درایور سوزن‌ها (دارلینگتون)</b><div class="lampr">P9 … P1 ${p}</div></div>
+<div><b>انکودر کاریج (A/B) و موتورها</b><div class="lampr">A ${L("lpEA","g")} B ${L("lpEB","g")} · موتور کاریج ${L("lpM")} · موتور ریبون ${L("lpR")}</div></div>
+<div><b>موتور پله‌ای تغذیه (۴ فاز)</b><div class="lampr">${L("lpF0")}${L("lpF1")}${L("lpF2")}${L("lpF3")} · ON LINE ${L("lpO","g")}</div></div>
+<div><b>دمای سر چاپ</b><div><progress id="prTemp" max="100" value="25"></progress></div></div></div><div class="muted mono" id="prInfo"></div>`;
+ $("prSteps").innerHTML=STG.map((s,i)=>`<li id="prs${i}">${s[0]}</li>`).join("");
+ prNewPaper();prRedrawAll()}
+function syncPrinter(s){$("prText").value=s;PR.mode="text"}
+function prRestart(){if(PR.mode==="image"&&PR.img||$("prText").value.trim())prGo(true)}
+$("prText").addEventListener("input",()=>{PR.mode="text"});
+$("prGo").addEventListener("click",()=>prGo(false));
+$("prTextMode").addEventListener("click",()=>{PR.mode="text";prGo(true)});
+$("prPause").addEventListener("click",()=>{if(PR.state!=="idle"&&PR.state!=="done"){PR.paused=true;$("prStatus").textContent="متوقف شد؛ «چاپ / ادامه» را بزنید تا ادامه یابد."}});
+$("prNew").addEventListener("click",()=>{PR.state="idle";PR.paused=false;PR.bits=0;PR.lastKey="";prNewPaper();prRedrawAll();$("prStatus").textContent="کاغذ جدید گذاشته شد."});
+$("prSlow").addEventListener("click",()=>{if(PR.state==="idle"||PR.state==="done"){$("prSpeed").value="learn";PR.mode=PR.mode==="image"&&PR.img?"image":"text";prGo(true)}else{PR.paused=false;PR.learnLeft+=1;prLoop()}});
+$("prSpeed").addEventListener("change",prSpd);
+$("prAlign").addEventListener("change",prRestart);$("prSize").addEventListener("change",prRestart);
+$("prFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{PR.img=im;PR.mode="image";PR.imgId++;prGo(true);URL.revokeObjectURL(u)};im.onerror=()=>{$("prStatus").textContent="تصویر خوانده نشد."};im.src=u;e.target.value=""});
+$("prDemo").addEventListener("click",()=>{PR.img=prDemoCanvas();PR.mode="image";PR.imgId++;prGo(true)});
+$("prThr").addEventListener("change",()=>{if(PR.mode==="image"&&PR.img)prGo(true)});
+
+
+hwBuildAll();analyze("");renderBytes();renderAscii();updateLiveHardware("");syncAscii("");syncAbout("");hwPrepare();prInit();
 </script></body></html>
