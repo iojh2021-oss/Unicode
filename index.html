@@ -15,14 +15,15 @@
 .led{fill:#2a3a33;stroke:#0c1a14;transition:fill .15s}.led.hi{fill:#5cff9a}.led.lo{fill:#3d6bff}.led.as{fill:#ffb020}.ic{fill:#15181d;stroke:#707884}.dimm{fill:#0e5a39;stroke:#c9a24b}.gold{fill:#d9b45a}.cl{transition:fill .35s}.wlh{fill:#ffb02066}.sch{fill:none;stroke:#4de3ff;stroke-width:1.6}.sab{fill:#2a2f38;transition:fill .2s}.sab.on{fill:#ffb020}
 .wf{fill:none;stroke:#5cff9a;stroke-width:1.6}.tmcol{fill:#ffffff14;stroke:#ffcf5a;stroke-dasharray:3 3}.capb{fill:#101418;stroke:#8aa}.capf{fill:#ffcf5a;transition:y .6s,height .6s}
 @media (prefers-reduced-motion:reduce){.flow{animation:none}}
-.hit td{background:#e2d2b9;font-weight:700}.pf{color:#b0562a}.pl{color:#1f6aa5}.rev{animation:revin .45s both}@keyframes revin{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){.rev{animation:none}}.prcv{width:100%;height:auto;display:block;border-radius:14px;background:#2b2823}.prg{display:grid;gap:10px}.lampr{direction:ltr;margin:4px 0}.lamp{display:inline-block;width:11px;height:11px;border-radius:50%;background:#cbbfa9;border:1px solid #8a7a60;margin:0 2px;vertical-align:middle}.lamp.on{background:#ff9a2e;box-shadow:0 0 6px #ff9a2e}.lamp.g.on{background:#3ddc84;box-shadow:0 0 6px #3ddc84}.prparts li{margin:6px 0}#prTemp{width:100%}.prpaper{display:block;width:100%;max-width:440px;aspect-ratio:480/486;height:auto;margin:auto;background:#fff;border:1px solid #cfc6b0;box-shadow:0 6px 18px rgba(0,0,0,.25)}.prsteps{margin:0 0 10px;padding-inline-start:20px}.prsteps li{margin:3px 0;color:var(--muted,#8a7a60)}.prsteps li.dn{color:#4a7a4a}.prsteps li.act{font-weight:700;color:#8a5a14;background:#ffe9a8;border-radius:6px;padding:0 6px}#prBuf{width:100%}</style></head>
+.hit td{background:#e2d2b9;font-weight:700}.pf{color:#b0562a}.pl{color:#1f6aa5}.rev{animation:revin .45s both}@keyframes revin{from{opacity:0;transform:translateY(8px)}}@media(prefers-reduced-motion:reduce){.rev{animation:none}}.prcv{width:100%;height:auto;display:block;border-radius:14px;background:#2b2823}.prg{display:grid;gap:10px}.lampr{direction:ltr;margin:4px 0}.lamp{display:inline-block;width:11px;height:11px;border-radius:50%;background:#cbbfa9;border:1px solid #8a7a60;margin:0 2px;vertical-align:middle}.lamp.on{background:#ff9a2e;box-shadow:0 0 6px #ff9a2e}.lamp.g.on{background:#3ddc84;box-shadow:0 0 6px #3ddc84}.prparts li{margin:6px 0}#prTemp{width:100%}.prpaper{display:block;width:100%;max-width:440px;aspect-ratio:480/486;height:auto;margin:auto;background:#fff;border:1px solid #cfc6b0;box-shadow:0 6px 18px rgba(0,0,0,.25)}.prsteps{margin:0 0 10px;padding-inline-start:20px}.prsteps li{margin:3px 0;color:var(--muted,#8a7a60)}.prsteps li.dn{color:#4a7a4a}.prsteps li.act{font-weight:700;color:#8a5a14;background:#ffe9a8;border-radius:6px;padding:0 6px}#prBuf{width:100%}.geosvg{display:block;width:100%;max-width:220px;height:auto;max-height:220px;margin:auto;direction:ltr;fill:var(--bronze)}.geosvg .g{fill:none;stroke:var(--tan);stroke-width:.8}.geosvg text{font:48px Tahoma,serif;fill:var(--ink)}</style></head>
 <body><main class="shell">
 <header class="hero"><div class="eyebrow">راهنمای تعاملی کدگذاری متن</div><h1>آزمایشگاه کُد</h1><p>Unicode · ASCII · UTF-8 · UTF-16 · بایت و بیت</p><div class="row" style="margin-top:12px"><span class="chip">بدون ارسال اطلاعات</span><span class="chip">قابل استفاده آفلاین</span><span class="chip">بدون کتابخانه خارجی</span></div></header>
+<article class="card" style="margin-top:14px"><h2>ورودی سراسری (همه‌ی تب‌ها)</h2><div class="field"><label for="unicodeInput">متن، کلمه، عدد یا ایموجی را وارد کنید</label><textarea id="unicodeInput" dir="auto" placeholder="مثلاً: سلام 🌍 123"></textarea></div><div class="row"><button class="btn primary" id="analyzeBtn">تحلیل متن</button><button class="btn" id="sampleBtn">نمونه</button><button class="btn" id="clearUnicode">پاک کردن</button></div><p class="status" id="unicodeStatus" aria-live="polite"></p></article>
 <nav class="tabs" role="tablist" aria-label="بخش‌های آزمایشگاه">
-<button class="tab" role="tab" aria-selected="true" data-tab="unicode">Unicode</button><button class="tab" role="tab" aria-selected="false" data-tab="bytes">تبدیل به بایت</button><button class="tab" role="tab" aria-selected="false" data-tab="bits">بازگردانی ۰ و ۱</button><button class="tab" role="tab" aria-selected="false" data-tab="printer">پرینتر سوزنی</button><button class="tab" role="tab" aria-selected="false" data-tab="ascii">جدول ASCII</button><button class="tab" role="tab" aria-selected="false" data-tab="decode">رمزگشایی بایت</button><button class="tab" role="tab" aria-selected="false" data-tab="hardware">شبیه‌ساز سخت‌افزار</button><button class="tab" role="tab" aria-selected="false" data-tab="about">استانداردها</button>
+<button class="tab" role="tab" aria-selected="true" data-tab="unicode">Unicode</button><button class="tab" role="tab" aria-selected="false" data-tab="bytes">تبدیل به بایت</button><button class="tab" role="tab" aria-selected="false" data-tab="bits">بازگردانی ۰ و ۱</button><button class="tab" role="tab" aria-selected="false" data-tab="printer">پرینتر سوزنی</button><button class="tab" role="tab" aria-selected="false" data-tab="ascii">جدول ASCII</button><button class="tab" role="tab" aria-selected="false" data-tab="decode">رمزگشایی بایت</button><button class="tab" role="tab" aria-selected="false" data-tab="hardware">شبیه‌ساز سخت‌افزار</button><button class="tab" role="tab" aria-selected="false" data-tab="about">استانداردها</button><button class="tab" role="tab" aria-selected="false" data-tab="geo">زبان هندسی</button>
 </nav>
 <section id="unicode" class="panel active" role="tabpanel"><div class="grid">
-<article class="card"><h2>کاوشگر کاراکتر و متن</h2><div class="field"><label for="unicodeInput">متن، کلمه، عدد یا ایموجی را وارد کنید</label><textarea id="unicodeInput" dir="auto" placeholder="مثلاً: سلام 🌍 123"></textarea></div><div class="row"><button class="btn primary" id="analyzeBtn">تحلیل متن</button><button class="btn" id="sampleBtn">نمونه</button><button class="btn" id="clearUnicode">پاک کردن</button></div><p class="status" id="unicodeStatus" aria-live="polite"></p></article>
+
 <article class="card"><h3>نمای کلی</h3><div class="metrics-grid"><div class="metric"><small>تعداد خوشه‌های نوشتاری</small><strong id="graphemeCount">۰</strong></div><div class="metric"><small>تعداد Code point</small><strong id="pointCount">۰</strong></div><div class="metric"><small>بایت‌های UTF-8</small><strong id="utf8Count">۰</strong></div><div class="metric"><small>واحدهای UTF-16</small><strong id="utf16Count">۰</strong></div></div></article>
 <article class="card"><h3>خروجی کامل کلمه یا جمله</h3><p class="muted">متن را یک‌بار در کادر بالا بنویسید؛ کدپوینت‌ها و بایت‌های کل متن در این سه بخش جداگانه دیده می‌شوند.</p><div class="metrics-grid"><div class="metric"><small>۱. کدپوینت‌ها — HEX (U+)</small><strong id="wholeCodeHex" class="mono">—</strong></div><div class="metric"><small>۲. کدپوینت‌ها — Decimal</small><strong id="wholeCodeDecimal" class="mono">—</strong></div><div class="metric"><small>۳. بایت‌های کل متن — UTF-8 HEX</small><strong id="wholeBytesHex" class="mono">—</strong></div><div class="metric"><small>نمای باینری کل بایت‌ها</small><strong id="wholeBytesBinary" class="mono">—</strong></div></div></article>
 <article class="card" id="liveHardwareCard"><h2>شبیه‌ساز زنده سخت‌افزار</h2><p class="muted">هم‌زمان با نوشتن در کادر متن بالا، کدگذاری، گذرگاه، ثبات پردازنده و حافظه بایت‌ها در همین صفحه به‌روز می‌شوند.</p><div class="hw-flow"><div class="hw-node" id="liveInputNode"><b>ورودی متن</b><span id="liveInputText">—</span></div><div class="hw-arrow">↓</div><div class="hw-node" id="liveEncodeNode"><b>واحد کدگذاری</b><span>Unicode → UTF-8</span></div><div class="hw-arrow">↓</div><div class="hw-node" id="liveBusNode"><b>گذرگاه داده</b><span id="liveBusBits" class="hw-ltr">در انتظار داده</span></div><div class="hw-arrow">↓</div><div class="hw-node" id="liveCpuNode"><b>پردازنده / ثبات R0</b><span id="liveRegister" class="hw-ltr">R0 = —</span></div><div class="hw-arrow">↓</div><div class="hw-node" id="liveMemNode"><b>حافظه RAM شبیه‌سازی‌شده</b><span id="liveMemState">۰ بایت ذخیره‌شده</span></div></div><div class="metrics-grid" style="margin-top:12px"><div class="metric"><small>ثبات R0</small><strong id="liveR0">—</strong></div><div class="metric"><small>شمارنده PC</small><strong id="livePC">۰</strong></div><div class="metric"><small>نشانی MAR</small><strong id="liveMAR">—</strong></div><div class="metric"><small>ثبات MDR</small><strong id="liveMDR">—</strong></div></div><h3 style="margin-top:16px">خانه‌های حافظه — یک بایت در هر خانه</h3><div id="liveMemory" class="hw-memory"><span class="muted">با نوشتن متن، حافظه پر می‌شود.</span></div><h3 style="margin-top:16px">۸ بیت بایت آخر</h3><div id="liveBits" class="hw-bits"><span class="muted">—</span></div><p class="muted" id="liveHardwareStatus" aria-live="polite">در انتظار ورودی متن.</p><div class="row"><button class="btn" id="openHardwareTab">نمایش شبیه‌ساز مرحله‌ای</button></div></article><article class="card"><h3>جزئیات هر Code point</h3><div class="tablewrap"><table><thead><tr><th>نمایش</th><th>کدپوینت</th><th>Decimal</th><th>UTF-8 (HEX)</th><th>UTF-16</th></tr></thead><tbody id="pointRows"><tr><td colspan="5" class="muted">متنی وارد کنید تا جزئیات نمایش داده شود.</td></tr></tbody></table></div></article>
@@ -78,7 +79,8 @@
 <article class="card"><h3>نمودار زمانی (Timing)</h3><svg id="hwTiming" class="hwsvg" viewBox="0 0 420 270" role="img" aria-label="نمودار زمانی سیگنال‌های CLK، ADDR، RAS#، CAS#، WE# و DATA"></svg></article>
 <article class="card"><h3>داخل یک سلول DRAM (۱ ترانزیستور + ۱ خازن)</h3><div class="row" id="hwChipSel"></div><svg id="hwCell" class="hwsvg" viewBox="0 0 420 250" role="img" aria-label="سلول DRAM شامل ترانزیستور، خازن، Word Line، Bit Line و Sense Amp"></svg><p id="hwCellTxt" class="muted"></p></article>
 <article class="card"><h3>حافظه (Hex dump)</h3><div id="hwDump" class="hw-memory"></div></article>
-</div></section><section id="about" class="panel" role="tabpanel"><div class="grid">
+</div></section><section id="geo" class="panel" role="tabpanel"><p class="notice">برچسب‌ها: «تاریخی» (بخشی فرضی)، «ریاضی»، «قرارداد برنامه». شکل‌ها خاصیت ذاتی حرف نیستند. نویسه‌های کهن ممکن است به فونت نیاز داشته باشند.</p><div class="grid" id="geoOut"></div></section>
+<section id="about" class="panel" role="tabpanel"><div class="grid">
 <article class="card"><h3>متن فعلی شما در یک نگاه</h3><div id="aboutLive" class="muted" aria-live="polite"></div></article>
 <article class="card"><h2>استانداردها و تعریف دقیق</h2><h3>Unicode</h3><p>Unicode مجموعه‌ای جهانی برای تخصیص Code point به نویسه‌ها و تعریف ویژگی‌ها و الگوریتم‌های متنی است. Code point به شکل <span class="mono">U+XXXX</span> نوشته می‌شود. بازه فضای کد از U+0000 تا U+10FFFF است؛ بازه U+D800 تا U+DFFF برای جانشین‌های UTF-16 رزرو شده و مقدار اسکالر Unicode محسوب نمی‌شود.</p><h3>UTF-8</h3><p>کدگذاری با طول متغیر و واحدهای ۸ بیتی است. هر مقدار اسکالر Unicode با ۱ تا ۴ بایت نمایش داده می‌شود. ASCII در UTF-8 بدون تغییر باقی می‌ماند؛ یعنی U+0000 تا U+007F همان بایت 00 تا 7F هستند.</p><h3>UTF-16</h3><p>کدگذاری با واحدهای ۱۶ بیتی است. مقادیر تا U+FFFF (به‌جز جانشین‌ها) یک واحد و مقادیر بالاتر با دو واحد جانشین نمایش داده می‌شوند. ترتیب بایت در فایل/پروتکل به قرارداد و وجود BOM وابسته است؛ نمایش آموزشی این ابزار Big Endian را نشان می‌دهد.</p><h3>UTF-32</h3><p>هر کدپوینت همیشه ۴ بایت (۳۲ بیت) می‌گیرد؛ ساده است اما برای متن لاتین ۴ برابر UTF-8 جا می‌گیرد.</p><h3>ASCII</h3><p>استاندارد ASCII اصلی ۷ بیت دارد و ۱۲۸ کد را تعریف می‌کند. «Extended ASCII» یک استاندارد واحد نیست؛ صفحات کد ۸ بیتی مختلفی وجود داشته‌اند. ASCII با Unicode یکسان نیست، اما ۱۲۸ کد نخست Unicode با ASCII هم‌ارزند.</p></article>
 <article class="card"><h3>مرزهای مهم و نکات دقت</h3><ul><li>کاراکتر قابل مشاهده همیشه برابر یک Code point نیست؛ ایموجی‌های ترکیبی ممکن است چند Code point داشته باشند.</li><li>خوشه نوشتاری (grapheme cluster) به چیزی نزدیک است که کاربر به‌عنوان یک نویسه می‌بیند؛ شمارش آن با قابلیت Intl.Segmenter مرورگر انجام می‌شود.</li><li>بایت، واحد ذخیره‌سازی ۸ بیتی است؛ بیت کوچک‌ترین واحد دودویی است.</li><li>نام رسمی همه نویسه‌ها به پایگاه داده نسخه‌دار Unicode Character Database نیاز دارد. این ابزار کدپوینت و تبدیل را دقیق محاسبه می‌کند و از جعل نام رسمی برای نویسه‌های ناشناخته خودداری می‌کند.</li></ul><p class="notice">مبنای محاسبات: الگوریتم‌های استاندارد UTF-8 و UTF-16؛ پیاده‌سازی بایت UTF-8 از TextEncoder مرورگر و رمزگشایی با TextDecoder سخت‌گیرانه استفاده می‌کند.</p></article>
@@ -104,7 +106,7 @@ function analyze(s){
  $("wholeBytesBinary").textContent=bytes.length?Array.from(bytes,b=>b.toString(2).padStart(8,"0")).join("  "):"—";
  $("pointRows").innerHTML="";
  if(!cps.length){$("pointRows").innerHTML='<tr><td colspan="5">متنی وارد نشده است.</td></tr>';$("unicodeStatus").textContent="";return}
- for(const ch of Array.from(s)){const cp=ch.codePointAt(0), b=new TextEncoder().encode(ch), u=utf16Units(ch);const tr=document.createElement("tr");
+ for(const ch of Array.from(s).slice(0,500)){const cp=ch.codePointAt(0), b=new TextEncoder().encode(ch), u=utf16Units(ch);const tr=document.createElement("tr");
  [ch,cpLabel(cp),String(cp),bytesHex(b),u.map(x=>x.toString(16).toUpperCase().padStart(4,"0")).join(" ")].forEach((v,i)=>{const td=document.createElement("td");td.textContent=v;td.className=i===0?"charcell":i>0?"code":"";tr.appendChild(td)});$("pointRows").appendChild(tr)}
  $("unicodeStatus").textContent=illFormed(s)?"هشدار: متن شامل surrogate تنها است (UTF-16 نامعتبر). در UTF-8 این مقدار با U+FFFD جایگزین می‌شود.":"تحلیل انجام شد. نمایش کدپوینت‌ها و بایت‌ها بر اساس کدگذاری استاندارد انجام شده است.";
 }
@@ -117,8 +119,8 @@ function renderBytes(){
  $("byteSummary").innerHTML="";
  [["تعداد بایت",bytes.length],["تعداد بیت",bytes.length*8],["کدگذاری",LBL]].forEach(([k,v])=>{const d=document.createElement("div");d.className="metric";const sm=document.createElement("small");sm.textContent=k;const st=document.createElement("strong");st.textContent=typeof v==="number"?fmt(v):v;d.append(sm,st);$("byteSummary").append(d)});
  const vis=$("byteVisual");vis.innerHTML="";if(!bytes.length){vis.textContent="متن خالی است؛ بایتی برای نمایش وجود ندارد."}
- bytes.forEach((b,i)=>{const box=document.createElement("div");box.className="byte";box.textContent=b.toString(2).padStart(8,"0");const small=document.createElement("small");small.textContent="بایت "+fmt(i+1)+" · "+b.toString(16).toUpperCase().padStart(2,"0");box.appendChild(small);vis.appendChild(box)});
- const rows=$("byteRows");rows.innerHTML="";bytes.forEach((b,i)=>{const tr=document.createElement("tr");[fmt(i+1),b.toString(16).toUpperCase().padStart(2,"0"),b.toString(2).padStart(8,"0"),String(b)].forEach(v=>{const td=document.createElement("td");td.textContent=v;td.className="code";tr.appendChild(td)});rows.appendChild(tr)});
+ bytes.slice(0,1000).forEach((b,i)=>{const box=document.createElement("div");box.className="byte";box.textContent=b.toString(2).padStart(8,"0");const small=document.createElement("small");small.textContent="بایت "+fmt(i+1)+" · "+b.toString(16).toUpperCase().padStart(2,"0");box.appendChild(small);vis.appendChild(box)});
+ const rows=$("byteRows");rows.innerHTML="";bytes.slice(0,1000).forEach((b,i)=>{const tr=document.createElement("tr");[fmt(i+1),b.toString(16).toUpperCase().padStart(2,"0"),b.toString(2).padStart(8,"0"),String(b)].forEach(v=>{const td=document.createElement("td");td.textContent=v;td.className="code";tr.appendChild(td)});rows.appendChild(tr)});
 }
 const controlNames=["NUL","SOH","STX","ETX","EOT","ENQ","ACK","BEL","BS","HT","LF","VT","FF","CR","SO","SI","DLE","DC1","DC2","DC3","DC4","NAK","SYN","ETB","CAN","EM","SUB","ESC","FS","GS","RS","US"];
 function asciiName(n){if(n<32)return controlNames[n];if(n===32)return "SPACE";if(n===127)return "DEL";return "قابل چاپ"}
@@ -126,12 +128,14 @@ function renderAscii(){const q=$("asciiSearch").value.trim().toLowerCase(),mode=
  for(let n=0;n<128;n++){const control=n<32||n===127;if(mode==="print"&&control)continue;if(mode==="control"&&!control)continue;if(mode==="typed"&&!typedCp.has(n))continue;const ch=control?"—":String.fromCharCode(n),name=asciiName(n),hay=[n,n.toString(16),name,ch].join(" ").toLowerCase();if(q&&!hay.includes(q))continue;
  const tr=document.createElement("tr");if(typedCp.has(n))tr.className="hit";[ch,String(n),n.toString(16).toUpperCase().padStart(2,"0"),n.toString(2).padStart(7,"0"),name].forEach((v,i)=>{const td=document.createElement("td");td.textContent=v;td.className=i===0?"charcell":i>0&&i<4?"code":"";tr.appendChild(td)});body.appendChild(tr)}
 }
-function decode(){try{const raw=$("hexInput").value.trim();if(!raw)throw Error("ابتدا بایت‌ها را وارد کنید.");const tokens=raw.split(/[\s,;:-]+/).filter(Boolean);if(tokens.some(x=>!/^(?:0x)?[0-9a-fA-F]{1,2}$/.test(x)))throw Error("قالب HEX نامعتبر است؛ هر بایت باید بین ۰۰ تا FF باشد.");const arr=Uint8Array.from(tokens.map(x=>parseInt(x.replace(/^0x/i,""),16)));const out=new TextDecoder("utf-8",{fatal:true}).decode(arr);$("decodeOutput").textContent=out||"متن خالی";$("decodeStatus").textContent="رمزگشایی UTF-8 با موفقیت انجام شد."}catch(e){$("decodeOutput").textContent="—";$("decodeStatus").textContent=e.message}}
+function decode(){try{const raw=$("hexInput").value.trim();if(!raw)throw Error("ابتدا بایت‌ها را وارد کنید.");const tokens=raw.split(/[\s,;:-]+/).filter(Boolean);if(tokens.some(x=>!/^(?:0x)?[0-9a-fA-F]{1,2}$/.test(x)))throw Error("قالب HEX نامعتبر است؛ هر بایت باید بین ۰۰ تا FF باشد.");const arr=Uint8Array.from(tokens.map(x=>parseInt(x.replace(/^0x/i,""),16)));const out=new TextDecoder("utf-8",{fatal:true,ignoreBOM:true}).decode(arr);$("decodeOutput").textContent=out||"متن خالی";$("decodeStatus").textContent="رمزگشایی UTF-8 با موفقیت انجام شد."}catch(e){$("decodeOutput").textContent="—";$("decodeStatus").textContent=e.message}}
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b===btn)));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===btn.dataset.tab));if(btn.dataset.tab==="hardware"&&hwOps.length&&hwIndex===0&&hwPhase<0)hwStart();if(btn.dataset.tab==="printer"){prRedrawAll();prAuto()}}));
-$("unicodeInput").addEventListener("input",onUnicodeInput);
+let SRC=null,gTimer=0,pTimer=0;
+function setGlobal(v,src){$("unicodeInput").value=v;clearTimeout(gTimer);const run=()=>{SRC=src;onUnicodeInput();SRC=null;clearTimeout(pTimer);if($("printer").classList.contains("active"))pTimer=setTimeout(prAuto,700)};if(v.length>2000)gTimer=setTimeout(run,300);else run()}
+["unicodeInput","byteInput","prText"].forEach(id=>$(id).addEventListener("input",()=>setGlobal($(id).value,id)));
 $("openHardwareTab").addEventListener("click",()=>document.querySelector('[data-tab="hardware"]').click());
 $("analyzeBtn").addEventListener("click",onUnicodeInput);$("sampleBtn").addEventListener("click",()=>{$("unicodeInput").value="سلام 🌍 123";onUnicodeInput()});$("clearUnicode").addEventListener("click",()=>{$("unicodeInput").value="";onUnicodeInput()});
-$("convertBtn").addEventListener("click",renderBytes);$("encoding").addEventListener("change",renderBytes);$("byteInput").addEventListener("input",()=>{renderBytes();if(!$("unicodeInput").value){hwStop();hwPrepare()}});
+$("convertBtn").addEventListener("click",renderBytes);$("encoding").addEventListener("change",renderBytes);
 $("asciiSearch").addEventListener("input",renderAscii);$("asciiMode").addEventListener("change",renderAscii);$("decodeBtn").addEventListener("click",decode);$("decodeSample").addEventListener("click",()=>{$("hexInput").value="D8 B3 D9 84 D8 A7 D9 85";decode()});
 
 function updateLiveHardware(s){
@@ -145,7 +149,7 @@ function updateLiveHardware(s){
  ["liveInputNode","liveEncodeNode","liveBusNode","liveCpuNode","liveMemNode"].forEach(id=>$(id).classList.remove("active"));
  $(n===0?"liveInputNode":"liveMemNode").classList.add("active");
  const mem=$("liveMemory");mem.innerHTML="";
- if(!n){mem.textContent="با نوشتن متن، حافظه پر می‌شود."}else{bytes.forEach((b,i)=>{const d=document.createElement("div");d.className="hw-cell"+(i===n-1?" current":"");const sm=document.createElement("small");sm.textContent="نشانی "+i.toString(16).toUpperCase().padStart(4,"0");const st=document.createElement("strong");st.textContent=b.toString(16).toUpperCase().padStart(2,"0")+" · "+b.toString(2).padStart(8,"0");d.append(sm,st);mem.append(d)})}
+ if(!n){mem.textContent="با نوشتن متن، حافظه پر می‌شود."}else{bytes.slice(-256).forEach((b,i)=>{const d=document.createElement("div");i+=Math.max(0,n-256);d.className="hw-cell"+(i===n-1?" current":"");const sm=document.createElement("small");sm.textContent="نشانی "+i.toString(16).toUpperCase().padStart(4,"0");const st=document.createElement("strong");st.textContent=b.toString(16).toUpperCase().padStart(2,"0")+" · "+b.toString(2).padStart(8,"0");d.append(sm,st);mem.append(d)})}
  const bits=$("liveBits");bits.innerHTML="";
  if(last===null){bits.textContent="—"}else{last.toString(2).padStart(8,"0").split("").forEach((bit,i)=>{const d=document.createElement("div");d.className="hw-bit "+(bit==="1"?"one":"");d.textContent=bit;const sm=document.createElement("small");sm.textContent="بیت "+(7-i);d.append(sm);bits.append(d)})}
  $("liveHardwareStatus").textContent=n?"پردازش زنده کامل است: "+fmt(n)+" بایت UTF-8 در حافظه آموزشی نمایش داده شد.":"در انتظار ورودی متن.";
@@ -186,7 +190,7 @@ function syncAscii(s){const cps=Array.from(s,c=>c.codePointAt(0)),box=$("asciiTe
 function syncDecode(s){const b=new TextEncoder().encode(s);if(!b.length){$("hexInput").value="";$("decodeOutput").textContent="—";$("decodeStatus").textContent="";return}$("hexInput").value=bytesHex(b);decode()}
 function syncAbout(s){const cps=Array.from(s),ascii=cps.every(c=>c.codePointAt(0)<128);
  $("aboutLive").textContent=cps.length?fmt(cps.length)+" کدپوینت · UTF-8: "+fmt(new TextEncoder().encode(s).length)+" بایت · UTF-16: "+fmt(s.length*2)+" بایت · UTF-32: "+fmt(cps.length*4)+" بایت · "+(ascii?"فقط ASCII (در UTF-8 بایت‌ها با ASCII یکسان‌اند)":"شامل نویسه‌های غیر ASCII"):"متنی نوشته نشده است."}
-function onUnicodeInput(){const s=$("unicodeInput").value;analyze(s);$("byteInput").value=s;renderBytes();syncAscii(s);syncDecode(s);syncBinary(s);syncPrinter(s);syncAbout(s);updateLiveHardware(s);hwStop();hwPrepare()}
+function onUnicodeInput(){const s=$("unicodeInput").value;analyze(s);$("byteInput").value=s;renderBytes();syncAscii(s);if(SRC!=="hexInput")syncDecode(s);if(SRC!=="binInput")syncBinary(s);syncPrinter(s);renderGeo(s);syncAbout(s);updateLiveHardware(s);hwStop();hwPrepare()}
 
 const CHX=[],CHY=[];
 function hwBuildBoard(){
@@ -290,6 +294,49 @@ function hwPaint(){
 
 $("hwStart").addEventListener("click",hwStart);$("hwStep").addEventListener("click",()=>{hwStop();hwNext()});$("hwPause").addEventListener("click",()=>{hwStop();$("hwStatus").textContent="پردازش متوقف شد؛ از همین گام ادامه دهید."});$("hwReset").addEventListener("click",()=>{hwStop();hwPrepare();$("hwStatus").textContent="شبیه‌ساز بازنشانی شد."});$("hwSpeed").addEventListener("change",()=>{if(hwTimer!==null){hwStop();hwTimer=setInterval(hwNext,Number($("hwSpeed").value))}});
 
+/* ===== زبان هندسی ===== */
+const GB="ا,سر گاو|ب,خانه|ج,چوب پرتابی|د,در یا ماهی|ه,شادی|و,قلاب|ز,دست‌بند|ح,حیاط یا حصار|ط,چرخ|ي,بازو|ك,کف دست|ل,چوب‌دستی|م,آب|ن,ماهی یا مار|س,ستون|ع,چشم|ف,خمیدگی|ص,گیاه|ق,میمون یا کلاف|ر,سر|ش,کمان|ت,نشانه".split("|").map(x=>x.split(","));
+const NAB=[0x10881,0x10883,0x10884,0x10885,0x10887,0x10888,0x10889,0x1088A,0x1088B,0x1088D,0x1088F,0x10891,0x10893,0x10895,0x10896,0x10897,0x10898,0x10899,0x1089A,0x1089B,0x1089D,0x1089E];
+const ABJ=[1,2,3,4,5,6,7,8,9,10,20,30,40,50,60,70,80,90,100,200,300,400];
+const VAR={"آ":"ا","أ":"ا","إ":"ا","ٱ":"ا","ة":"ه","ؤ":"و","ئ":"ي","ی":"ي","ى":"ي","ک":"ك"};
+const DER={"ث":["ت",500],"خ":["ح",600],"ذ":["د",700],"ض":["ص",800],"ظ":["ط",900],"غ":["ع",1000],"پ":["ب",2],"چ":["ج",3],"ژ":["ز",7],"گ":["ك",20]};
+const LAT={A:0,B:1,C:2,D:3,E:4,F:5,G:2,H:7,I:9,J:9,K:10,L:11,M:12,N:13,O:15,P:16,Q:18,R:19,S:20,T:21,U:5,V:5,W:5,Y:5,Z:6};
+function geoLetter(ch){
+ const up=ch.toUpperCase();
+ if(/^[A-Z]$/.test(up)){const i=LAT[up],v=up.charCodeAt(0)-64;
+  return {ch,v,rule:"قرارداد برنامه: A=1 … Z=26",i,path:i===undefined?"تبار X محل اختلاف است؛ از راه یونانی وارد لاتین شده.":"فنیقی "+String.fromCodePoint(0x10900+i)+" ← یونانی ← اتروسکی ← لاتین "+up}}
+ let c=VAR[ch]||ch,d=DER[c],base=d?d[0]:c,i=GB.findIndex(x=>x[0]===base);
+ if(i<0)return null;
+ const v=d?d[1]:ABJ[i];let note="";
+ if(base==="س"||base==="ش"){i=20;note=" (شکل س/ش از «شین» نیایی است؛ ارزش ابجد جداست)"}
+ return {ch,v,i,rule:"پ چ ژ گ".includes(c)?"ابجد: هم‌ارز حرف پایه (قرارداد)":"ابجد",
+  path:"فنیقی "+String.fromCodePoint(0x10900+i)+" ← آرامی "+String.fromCodePoint(0x10840+i)+" ← نبطی "+String.fromCodePoint(NAB[i])+" ← عربی "+base+(d?" ← "+ch+" (با نقطه یا سرکش افزوده)":"")+note}}
+function factors(n){const f=[];for(let p=2;p*p<=n;p++)while(n%p===0){f.push(p);n/=p}if(n>1)f.push(n);return f}
+function factorSVG(n){
+ if(n<1||n>360)return "<p class='muted'>نمودار نقطه‌ای برای ۱ تا ۳۶۰ رسم می‌شود.</p>";
+ let pts=[[0,0]],size=1;
+ factors(n).forEach(p=>{const R=size*.75/Math.sin(Math.PI/p),next=[];for(let k=0;k<p;k++){const a=-Math.PI/2+2*Math.PI*k/p+(p===2?Math.PI/2:0)+(p===4?Math.PI/4:0);pts.forEach(([x,y])=>next.push([x+R*Math.cos(a),y+R*Math.sin(a)]))}pts=next;size=2*R+size});
+ const m=Math.max(...pts.map(q=>Math.max(Math.abs(q[0]),Math.abs(q[1]))))+1;
+ return `<svg class="geosvg" viewBox="${-m} ${-m} ${2*m} ${2*m}" role="img" aria-label="${n}">`+pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r=".42"/>`).join("")+"</svg>"}
+function numInfo(n){const f=factors(n),t=(Math.sqrt(8*n+1)-1)/2,k=[];if(f.length===1)k.push("اول");if(Number.isInteger(Math.sqrt(n)))k.push("مربعی");if(Number.isInteger(t))k.push("مثلثی");
+ return n+(f.length>1?" = "+f.join(" × "):"")+(k.length?" · "+k.join("، "):"")}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function guideSVG(ch){return `<svg class="geosvg" viewBox="0 0 100 100"><circle class="g" cx="50" cy="50" r="42"/><rect class="g" x="8" y="8" width="84" height="84"/><line class="g" x1="50" y1="8" x2="50" y2="92"/>`+[0,1,2,3,4,5,6].map(k=>`<path class="g" d="M94 ${14+k*12}l4 -6l-4 -6l-4 6z"/>`).join("")+`<text x="50" y="66" text-anchor="middle">${ch}</text></svg>`}
+function renderGeo(s){
+ const box=$("geoOut"),norm=s.replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[\u064B-\u065F\u0670\u0640]/g,"");
+ const card=(t,b)=>`<article class="card half"><h3>${t}</h3>${b}</article>`;let h="",count=0;
+ (norm.match(/\p{L}+/gu)||[]).slice(0,6).forEach(w=>{let sum=0,n=0;const latin=/^[a-z]+$/i.test(w);
+  for(const ch of w){const L=geoLetter(ch);if(!L)continue;sum+=L.v;n++;if(count++>=24)continue;
+   h+=card(`${ch} <span class="chip">${cpLabel(ch.codePointAt(0))}</span>`,guideSVG(ch)+`<p class="muted">راهنمای تناسب (تقریبی، قرارداد برنامه)${latin?"":"؛ الهام از دایره و نقطه‌ی منسوب به ابن‌مقله"}</p><p><b>تاریخی:</b> <bdi>${L.path}</bdi>${L.i===undefined?"":"<br>تصویر نیایی (فرضیه): "+GB[L.i][1]}</p><p><b>عدد:</b> ${L.v} — ${L.rule}</p>`)}
+  if(n)h+=card(`کلمه: <bdi>${w}</bdi>`,`<p><b>جمع ${latin?"A=1…Z=26 (قرارداد)":"ابجد"}:</b> <bdi>${numInfo(sum)}</bdi></p>`+factorSVG(sum))});
+ const nums=(norm.match(/\d+/g)||[]).map(Number).filter(x=>x>0&&x<=1e9).slice(0,6);
+ nums.forEach(n=>h+=card("عدد (ریاضی)",`<p><bdi>${numInfo(n)}</bdi></p>`+factorSVG(n)));
+ if(nums.length===2){const [a,b]=nums,g=gcd(a,b),cx=a/g,cy=b/g;let r="";if(cx<=60&&cy<=60){for(let x=0;x<cx;x++)for(let y=0;y<cy;y++)r+=`<rect class="g" x="${x*10}" y="${y*10}" width="10" height="10" style="stroke-width:.6"/>`;r=`<svg class="geosvg" viewBox="-1 -1 ${cx*10+2} ${cy*10+2}">${r}</svg>`}
+  h+=card("دو عدد (ریاضی)",`<p><bdi>${a} × ${b}</bdi> · بزرگ‌ترین کاشی مربعی (ب‌م‌م): ${g}</p>`+r)}
+ if(nums.length>2){const m=Math.max(...nums),p=nums.map((v,i)=>{const t=2*Math.PI*i/nums.length-Math.PI/2,r=45*v/m;return (50+r*Math.cos(t))+","+(50+r*Math.sin(t))}).join(" ");
+  h+=card("چند عدد (قرارداد برنامه)",`<svg class="geosvg" viewBox="0 0 100 100"><polygon class="g" points="${p}"/></svg><p class="muted">فاصله‌ی هر رأس از مرکز متناسب با عدد است.</p>`)}
+ box.innerHTML=h||card("زبان هندسی","<p>حرف فارسی، عربی یا انگلیسی یا عدد بنویسید.</p>")}
+
 /* ===== بازگردانی ۰ و ۱ به متن ===== */
 const bitsOf=s=>Array.from(new TextEncoder().encode(s),b=>b.toString(2).padStart(8,"0")).join(" ");
 function binParse(raw){const t=raw.replace(/[\s_,]/g,"");if(/[^01]/.test(t))throw Error("فقط ارقام ۰ و ۱ مجاز است (فاصله و خط جدید نادیده گرفته می‌شود).");if(t.length%8){const r=t.length%8;throw Error("تعداد بیت‌ها ("+fmt(t.length)+") باید مضرب ۸ باشد؛ "+fmt(r)+" بیت اضافه است یا "+fmt(8-r)+" بیت کم دارد.")}return t}
@@ -326,8 +373,11 @@ function binRun(){
    const e=document.createElement("div");e.className="muted mono";e.textContent="بیت‌های داده: "+r.payloads.join(" + ")+" → "+(r.pbits.length>21?r.pbits.replace(/^0+(?=.)/,""):r.pbits)+(r.add?"  (+ 0x10000)":"")+" = "+cpLabel(r.cp)+" = "+r.cp;d.appendChild(e);box.appendChild(d)})}
  catch(e){out.textContent="—";$("binStatus").textContent=e.message}}
 function syncBinary(s){$("binEnc").value="utf8";$("binInput").value=s?bitsOf(s):"";binRun()}
-$("binInput").addEventListener("input",binRun);$("binEnc").addEventListener("change",binRun);$("binGo").addEventListener("click",binRun);
-[["binS1","Hi"],["binS2","سلام"],["binS3","😀"]].forEach(([id,t])=>$(id).addEventListener("click",()=>{$("binEnc").value="utf8";$("binInput").value=bitsOf(t);binRun()}));
+function fromBin(){binRun();const t=$("binOut").textContent;if(!$("binInput").value.trim())setGlobal("","binInput");else if(t!=="—")setGlobal(t,"binInput")}
+function fromHex(){const raw=$("hexInput").value.trim();if(!raw)return setGlobal("","hexInput");decode();const t=$("decodeOutput").textContent;if(t!=="—"&&t!=="متن خالی")setGlobal(t,"hexInput")}
+$("hexInput").addEventListener("input",fromHex);$("decodeBtn").addEventListener("click",fromHex);$("decodeSample").addEventListener("click",fromHex);
+$("binInput").addEventListener("input",fromBin);$("binEnc").addEventListener("change",binRun);$("binGo").addEventListener("click",binRun);
+[["binS1","Hi"],["binS2","سلام"],["binS3","😀"]].forEach(([id,t])=>$(id).addEventListener("click",()=>{$("binEnc").value="utf8";$("binInput").value=bitsOf(t);fromBin()}));
 
 /* ===== پرینتر سوزنی ۹ سوزنی (آموزشی) ===== */
 const PRS=2,PRMX=30,PRPAD=140,PRW=240,PRH=243,PRPW=540,PRLY=250;
@@ -361,7 +411,7 @@ function prLayout(){
   return bmp}
  const txt=$("prText").value;let px=sz==="auto"?34:{s:11,m:17,l:26}[sz],lines=[];
  for(;px>=8;px--){c.font=prFont(px);lines=prWrap(c,txt,W-2*M);if(lines.length*Math.round(px*1.3)<=H-2*M)break}
- const lh=Math.round(px*1.3);lines=lines.slice(0,Math.floor((H-2*M)/lh));
+ const lh=Math.round(px*1.3);PR.cut=lines.length>Math.floor((H-2*M)/lh);lines=lines.slice(0,Math.floor((H-2*M)/lh));
  c.fillStyle="#000";c.font=prFont(px);c.textBaseline="middle";const rtl=/[\u0590-\u08FF]/.test(txt);c.direction=rtl?"rtl":"ltr";c.textAlign=al;
  const x=al==="left"?M:al==="right"?W-M:W/2;lines.forEach((l,i)=>c.fillText(l,x,M+i*lh+lh/2));
  const d=c.getImageData(0,0,W,H).data;for(let i=0;i<W*H;i++)bmp[i]=(.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2])<150?1:0;return bmp}
@@ -412,9 +462,9 @@ function prLoop(){if(PR.raf)return;const f=()=>{prTick();prRedrawAll();if(!(PR.s
 function prSpd(){const v=$("prSpeed").value;PR.speed=v==="learn"?7:Number(v);PR.feedF=PR.speed>50?1:PR.speed>15?3:PR.speed>5?6:10}
 function prStart(){if(!prBuild())return;prNewPaper();prSpd();PR.paused=false;PR.col=Math.min(PR.col,PRW-1);PR.state="recv";PR.recv=0;const learn=$("prSpeed").value==="learn";PR.recvF=learn?90:30;PR.learnLeft=learn?3:0;PR.mt=0;PR.mdone=false;
  PR.lastKey=PR.mode==="image"?"img"+PR.imgId+"|"+$("prAlign").value+"|"+$("prSize").value:$("prText").value+"|"+$("prAlign").value+"|"+$("prSize").value;
- $("prStatus").textContent="چاپ شروع شد ("+(PR.mode==="image"?"تصویر با halftone Floyd–Steinberg":"متن به‌صورت Bit-image")+"). مراحل را در کادر «مراحل چاپ» دنبال کنید.";prLoop()}
+ $("prStatus").textContent="چاپ شروع شد ("+(PR.mode==="image"?"تصویر با halftone Floyd–Steinberg":"متن به‌صورت Bit-image")+"). مراحل را در کادر «مراحل چاپ» دنبال کنید."+(PR.mode==="text"&&PR.cut?" توجه: متن در یک برگه جا نشد و ادامه‌ی آن چاپ نمی‌شود.":"");prLoop()}
 function prGo(force){if(PR.paused&&PR.state!=="idle"&&PR.state!=="done"){PR.paused=false;prLoop();return}if(!force&&PR.raf&&!PR.paused&&PR.state!=="idle"&&PR.state!=="done")return;prStart()}
-function prAuto(){const t=$("prText").value;if(PR.mode==="text"&&t.trim()&&(PR.state==="idle"||PR.state==="done")&&PR.lastKey!==t+"|"+$("prAlign").value+"|"+$("prSize").value)prStart()}
+function prAuto(){const t=$("prText").value;if(PR.mode==="text"&&t.trim()&&PR.lastKey!==t+"|"+$("prAlign").value+"|"+$("prSize").value)prStart()}
 function prHL(g,x,y,w,h,col,label){g.save();g.strokeStyle=col;g.lineWidth=3;g.setLineDash([6,4]);g.lineDashOffset=-(performance.now()/40)%10;g.strokeRect(x,y,w,h);g.setLineDash([]);g.font="12px Tahoma,Vazirmatn,sans-serif";g.textAlign="center";g.textBaseline="middle";g.lineWidth=3;g.strokeStyle="#000";g.strokeText(label,x+w/2,y-9);g.fillStyle=col;g.fillText(label,x+w/2,y-9);g.restore()}
 function prDraw(){
  const cv=$("prFront"),g=cv.getContext("2d"),W=cv.width,H=cv.height,L=PRLY;
@@ -522,5 +572,5 @@ $("prDemo").addEventListener("click",()=>{PR.img=prDemoCanvas();PR.mode="image";
 $("prThr").addEventListener("change",()=>{if(PR.mode==="image"&&PR.img)prGo(true)});
 
 
-hwBuildAll();analyze("");renderBytes();renderAscii();updateLiveHardware("");syncAscii("");syncAbout("");hwPrepare();prInit();
+hwBuildAll();renderGeo("");analyze("");renderBytes();renderAscii();updateLiveHardware("");syncAscii("");syncAbout("");hwPrepare();prInit();
 </script></body></html>
